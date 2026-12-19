@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGiKS: spirit of the land</title>
+<meta name="description" content="Land intelligence for conservation, practitioners and communities. Free maps, 3D land models and practical tools, most of them for Rhode Island.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agiks.org/">
+<meta property="og:title" content="AGiKS">
+<meta property="og:description" content="Spirit of the land. Land intelligence for conservation, practitioners and communities.">
+<meta name="theme-color" content="#EDEFE9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131A16" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://agiks.org/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231D2A23'/%3E%3Cg fill='%2386A57C'%3E%3Ccircle cx='13' cy='9' r='1.5'/%3E%3Ccircle cx='16.5' cy='7.5' r='1.5'/%3E%3Ccircle cx='20' cy='9' r='1.5'/%3E%3Ccircle cx='10.5' cy='12' r='1.5'/%3E%3Ccircle cx='14.5' cy='11.5' r='1.5'/%3E%3Ccircle cx='18.5' cy='11.5' r='1.5'/%3E%3Ccircle cx='22.5' cy='12.5' r='1.5'/%3E%3Ccircle cx='16.5' cy='15' r='1.2'/%3E%3Ccircle cx='16.5' cy='18.5' r='1.2'/%3E%3C/g%3E%3Cg fill='%23A88660'%3E%3Ccircle cx='5' cy='23' r='1.5'/%3E%3Ccircle cx='9' cy='22.5' r='1.5'/%3E%3Ccircle cx='13' cy='22' r='1.5'/%3E%3Ccircle cx='17' cy='22' r='1.5'/%3E%3Ccircle cx='21' cy='22.5' r='1.5'/%3E%3Ccircle cx='25' cy='23.5' r='1.5'/%3E%3Ccircle cx='28.5' cy='24.5' r='1.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="/alegreya.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Alegreya by Huerta Tipográfica, SIL Open Font License 1.1 (see /alegreya-OFL.txt) */
+@font-face {
+  font-family: "Alegreya";
+  src: url("/alegreya.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --paper: #EDEFE9;
+  --ink: #1D2A23;
+  --muted: #55635B;
+  --rule: #C7CEC4;
+  --ground: #8B6A45;
+  --canopy: #4F7A52;
+  --canopy-hi: #86A57C;
+  --water: #3F6F8A;
+  --focus: #2F6B57;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131A16;
+    --ink: #E2E6DF;
+    --muted: #A3AEA6;
+    --rule: #2C3731;
+    --ground: #A88660;
+    --canopy: #6E9A6F;
+    --canopy-hi: #A6C29C;
+    --water: #6E9CB6;
+    --focus: #8CC2A9;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Alegreya", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  font-kerning: normal;
+  font-variant-numeric: oldstyle-nums;
+  text-rendering: optimizeLegibility;
+}
+
+.wrap {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 5vw, 3.5rem);
+}
+
+/* Intro */
+.intro {
+  padding-top: clamp(3.5rem, 11vw, 8.5rem);
+  padding-bottom: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.mark {
+  margin: 0 0 1rem -0.05em;
+  font-size: clamp(5rem, 18vw, 11.5rem);
+  font-weight: 600;
+  line-height: 0.86;
+  letter-spacing: -0.012em;
+}
+
+.spirit {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+  line-height: 1.2;
+  color: var(--muted);
+}
+
+.what {
+  margin: 0;
+  max-width: 30ch;
+  font-size: clamp(1.3125rem, 2.2vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Lidar transect band */
+.transect {
+  height: clamp(150px, 22vw, 280px);
+}
+
+.transect canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Tools */
+.tools {
+  padding-top: clamp(2.75rem, 6vw, 4.5rem);
+  padding-bottom: clamp(4rem, 10vw, 7rem);
+}
+
+.tools h2 {
+  margin: 0 0 0.3rem;
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.tools .note {
+  margin: 0 0 2.25rem;
+  color: var(--muted);
+}
+
+.group {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem 2.5rem;
+  padding: 1.5rem 0 1.9rem;
+  border-top: 1px solid var(--rule);
+}
+
+.group h3 {
+  margin: 0;
+  font-size: 1.3125rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.group ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 1.5rem 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.group a {
+  font-size: 1.3125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--muted);
+  text-underline-offset: 0.2em;
+}
+
+.group a:hover {
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--ink);
+}
+
+.group a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.group li p {
+  margin: 0.3rem 0 0;
+  max-width: 44ch;
+  color: var(--muted);
+}
+
+@media (min-width: 52rem) {
+  .group { grid-template-columns: 12.5rem 1fr; }
+  .group h3 { padding-top: 0.1rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="intro wrap">
+  <h1 class="mark">AGiKS</h1>
+  <p class="spirit">spirit of the land</p>
+  <p class="what">Land intelligence for conservation, practitioners and communities.</p>
+</header>
+
+<div class="transect" aria-hidden="true"><canvas id="transect"></canvas></div>
+
+<main class="tools wrap">
+  <h2>Free tools</h2>
+  <p class="note">No account or sign-in needed.</p>
+
+  <section class="group" aria-labelledby="g-maps">
+    <h3 id="g-maps">Maps and data</h3>
+    <ul>
+      <li>
+        <a href="https://ryanpocasset.github.io/RIAvianFlux/">Rhode Island Avian Flux</a>
+        <p>Week-by-week bird use of Rhode Island's habitats, modeled from repeat eBird visits and mapped statewide.</p>
+      </li>
+      <li>
+        <a href="https://ryanpocasset.github.io/RInetworkWX/">Rhode Island Climate Data</a>
+        <p>Monthly temperature, precipitation, snowfall and degree days for the state, its five counties and NOAA stations.</p>
+      </li>
+      <li>
+        <a href="https://ryanpocasset.github.io/Quonochontaug/">Quonochontaug Pond</a>
+        <p>Water and algae testing, surface temperature since 1984, depth, bottom and shoreline, and where the pond's water comes from.</p>
+      </li>
+      <li>
+        <a href="https://ryanpocasset.github.io/RIDeerDensity/">Deer density prototype</a>
+        <p>Modeled white-tailed deer density across Rhode Island's forests.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="group" aria-labelledby="g-3d">
+    <h3 id="g-3d">Land in 3D</h3>
+    <ul>
+      <li>
+        <a href="https://ryanpocasset.github.io/DutchPatience3D/">Dutch and Patience Islands</a>
+        <p>Both islands from leaf-off and leaf-on lidar, with aerial imagery and land cover change since 2011.</p>
+      </li>
+      <li>
+        <a href="https://ryanpocasset.github.io/WoonasquatucketGreenway3D/">Woonasquatucket River Greenway</a>
+        <p>Greenway sites in 3D from 2022 lidar, with aerial imagery from 2012 to 2025.</p>
+      </li>
+      <li>
+        <a href="https://ryanpocasset.github.io/PulaskiSlashWall3D/">Pulaski slash wall</a>
+        <p>Forest regrowth inside a slash wall that keeps deer out, against the browsed ground beside it, from before the 2022 cut to today.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="group" aria-labelledby="g-grow">
+    <h3 id="g-grow">Growers and gardeners</h3>
+    <ul>
+      <li>
+        <a href="https://ryanpocasset.github.io/RINativeSwap/">Native plant swaps</a>
+        <p>Swap invasive landscape plants for Rhode Island natives that do the same job, and find where to buy them locally.</p>
+      </li>
+      <li>
+        <a href="https://ryanpocasset.github.io/RIFarmToInstitution/">RI Farm-to-Institution Navigator</a>
+        <p>Schools, colleges, hospitals and food banks that buy from farms, what each one requires, and a case-price calculator.</p>
+      </li>
+      <li>
+        <a href="https://ryanpocasset.github.io/pplt-grants/">Grants and funding</a>
+        <p>Grant, bank foundation, corporate and farm funding lists for Rhode Island, Massachusetts and Connecticut.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="group" aria-labelledby="g-exam">
+    <h3 id="g-exam">Exam prep</h3>
+    <ul>
+      <li>
+        <a href="https://ryanpocasset.github.io/InvasivesCertExam/">RI Pesticide Exam Prep</a>
+        <p>Practice questions, mock exams and calibration drills for the commercial applicator license and Category 2 Forest exams.</p>
+      </li>
+      <li>
+        <a href="https://ryanpocasset.github.io/LeadInspectorExam/">RI Lead Inspector Exam Prep</a>
+        <p>Practice questions, mock exams, field calculators and an apprenticeship tracker.</p>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<script>
+/* A stippled lidar transect: ground, canopy and water returns. Drawn, not real data. */
+(function () {
+  var canvas = document.getElementById('transect');
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+  var lastW = 0;
+
+  function rng(seed) {
+    return function () {
+      seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function draw(force) {
+    var box = canvas.parentElement.getBoundingClientRect();
+    var W = Math.round(box.width), H = Math.round(box.height);
+    if (!W || !H || (W === lastW && !force)) return;
+    lastW = W;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    var css = getComputedStyle(document.documentElement);
+    var C = {
+      ground: css.getPropertyValue('--ground').trim(),
+      canopy: css.getPropertyValue('--canopy').trim(),
+      hi: css.getPropertyValue('--canopy-hi').trim(),
+      water: css.getPropertyValue('--water').trim()
+    };
+
+    var r = rng(20261219);
+    function gauss() {
+      var u = 0, v = 0;
+      while (u === 0) u = r();
+      while (v === 0) v = r();
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    }
+    function dot(x, y, s, c) { ctx.fillStyle = c; ctx.fillRect(x, y, s, s); }
+
+    var p0 = r() * 6.283, p1 = r() * 6.283, p2 = r() * 6.283;
+    var pondL = 0.6, pondR = 0.76, waterY = H * 0.84;
+
+    function ground(x) {
+      var t = x / W;
+      var y = H * 0.70
+        + Math.sin(t * 6.283 * 0.9 + p0) * H * 0.07
+        + Math.sin(t * 6.283 * 2.3 + p1) * H * 0.03
+        + Math.sin(t * 6.283 * 5.1 + p2) * H * 0.012;
+      var a = pondL - 0.05, b = pondR + 0.05;
+      if (t > a && t < b) y += Math.pow(Math.sin((t - a) / (b - a) * Math.PI), 1.6) * H * 0.22;
+      return Math.min(y, H - 2);
+    }
+
+    // Ground and water returns
+    for (var x = 0; x < W; x += 1.5) {
+      var g = ground(x);
+      if (g > waterY) {
+        if (r() < 0.10) dot(x, g + gauss() * 0.6, 1.3, C.ground);
+        if (r() < 0.22) dot(x, waterY + gauss() * 0.4, 1.3, C.water);
+      } else {
+        dot(x, g + gauss() * 0.7, 1.4, C.ground);
+        if (r() < 0.25) dot(x + r(), g + Math.abs(gauss()) * 1.4, 1.2, C.ground);
+      }
+    }
+
+    // Vegetation returns: overlapping crowns, most returns near the canopy surface
+    function canopyH(t) {
+      return 0.30 + 0.10 * Math.sin(t * 6.283 * 1.3 + p1) + 0.05 * Math.sin(t * 6.283 * 3.7 + p2);
+    }
+    x = 2 + r() * 6;
+    while (x < W) {
+      var gy = ground(x), i, yy, n;
+      if (gy > waterY) { x += 5; continue; }
+      if (gy > waterY - H * 0.035) {
+        n = 8 + Math.floor(r() * 12);
+        for (i = 0; i < n; i++) dot(x + gauss() * 4, gy - Math.abs(gauss()) * H * 0.05, 1.3, r() < 0.5 ? C.canopy : C.hi);
+        x += 3 + r() * 4;
+        continue;
+      }
+      var th = H * (canopyH(x / W) + r() * 0.12), top = gy - th;
+      if (r() < 0.25) {
+        var cw = 7 + r() * 7, cd = th * (0.5 + r() * 0.25);
+        n = Math.round(cw * cd * 0.3);
+        for (i = 0; i < n; i++) {
+          var v = r(), dx = (r() * 2 - 1) * cw * (0.12 + 0.88 * v);
+          dot(x + dx, top + v * cd + gauss() * 0.8, 1.3, v < 0.3 ? C.hi : C.canopy);
+        }
+        for (yy = top + cd; yy < gy; yy += 4) if (r() < 0.15) dot(x + gauss() * 0.4, yy, 1.1, C.canopy);
+        x += cw * (0.9 + r() * 0.5);
+      } else {
+        var rx = 10 + r() * 12, ry = rx * (0.7 + r() * 0.4), cy = top + ry;
+        n = Math.round(rx * ry * 0.9);
+        for (i = 0; i < n; i++) {
+          var ddx = (r() * 2 - 1) * rx;
+          var half = ry * Math.sqrt(Math.max(0, 1 - (ddx / rx) * (ddx / rx)));
+          var depth = Math.abs(gauss()) * ry * 0.8;
+          yy = cy - half + depth;
+          if (yy > cy + half * 0.85) continue;
+          dot(x + ddx, yy, 1.35, depth < ry * 0.18 ? C.hi : C.canopy);
+        }
+        for (yy = cy + ry * 0.5; yy < gy; yy += 4) if (r() < 0.12) dot(x + gauss() * 0.6, yy, 1.1, C.canopy);
+        for (i = 0; i < 3; i++) if (r() < 0.5) dot(x + gauss() * rx * 0.6, gy - Math.abs(gauss()) * 6, 1.2, C.canopy);
+        x += rx * (0.8 + r() * 0.5);
+      }
+    }
+
+    // Understory returns between the ground and the canopy, thinning with height
+    for (x = 0; x < W; x += 2.5) {
+      gy = ground(x);
+      if (gy > waterY - H * 0.035 || r() > 0.35) continue;
+      dot(x, gy - 1 - Math.pow(r(), 2.2) * H * canopyH(x / W) * 0.75, 1.15, C.canopy);
+    }
+  }
+
+  draw(true);
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () { draw(false); }).observe(canvas.parentElement);
+  } else {
+    window.addEventListener('resize', function () { draw(false); });
+  }
+  var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+  if (mq && mq.addEventListener) mq.addEventListener('change', function () { draw(true); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { draw(true); });
+})();
+</script>
+</body>
+</html>
