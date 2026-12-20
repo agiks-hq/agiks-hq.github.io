@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AGiKS: spirit of the land</title>
-<meta name="description" content="Land intelligence for conservation, practitioners and communities. Free maps, 3D land models and practical tools, most of them for Rhode Island.">
+<title>AGiKS: Advanced Geospatial Initiative for Kincentric Stewardship</title>
+<meta name="description" content="Easy tools, powerful impact: maps, 3D models and field tools that read land from above and from the ground, built for partners, communities and practitioners.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agiks.org/">
 <meta property="og:title" content="AGiKS">
-<meta property="og:description" content="Spirit of the land. Land intelligence for conservation, practitioners and communities.">
-<meta name="theme-color" content="#EDEFE9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#131A16" media="(prefers-color-scheme: dark)">
+<meta property="og:description" content="Maps, 3D models and field tools that read land from above and from the ground, built for partners, communities and practitioners.">
+<meta property="og:image" content="https://agiks.org/og-image.jpg">
+<meta name="theme-color" content="#0F1E35">
 <link rel="canonical" href="https://agiks.org/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231D2A23'/%3E%3Cg fill='%2386A57C'%3E%3Ccircle cx='13' cy='9' r='1.5'/%3E%3Ccircle cx='16.5' cy='7.5' r='1.5'/%3E%3Ccircle cx='20' cy='9' r='1.5'/%3E%3Ccircle cx='10.5' cy='12' r='1.5'/%3E%3Ccircle cx='14.5' cy='11.5' r='1.5'/%3E%3Ccircle cx='18.5' cy='11.5' r='1.5'/%3E%3Ccircle cx='22.5' cy='12.5' r='1.5'/%3E%3Ccircle cx='16.5' cy='15' r='1.2'/%3E%3Ccircle cx='16.5' cy='18.5' r='1.2'/%3E%3C/g%3E%3Cg fill='%23A88660'%3E%3Ccircle cx='5' cy='23' r='1.5'/%3E%3Ccircle cx='9' cy='22.5' r='1.5'/%3E%3Ccircle cx='13' cy='22' r='1.5'/%3E%3Ccircle cx='17' cy='22' r='1.5'/%3E%3Ccircle cx='21' cy='22.5' r='1.5'/%3E%3Ccircle cx='25' cy='23.5' r='1.5'/%3E%3Ccircle cx='28.5' cy='24.5' r='1.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/alegreya.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Alegreya by Huerta Tipográfica, SIL Open Font License 1.1 (see /alegreya-OFL.txt) */
@@ -26,34 +28,46 @@
 
 :root {
   color-scheme: light dark;
-  --paper: #EDEFE9;
-  --ink: #1D2A23;
-  --muted: #55635B;
-  --rule: #C7CEC4;
-  --ground: #8B6A45;
-  --canopy: #4F7A52;
-  --canopy-hi: #86A57C;
-  --water: #3F6F8A;
-  --focus: #2F6B57;
+  /* Colors drawn from the trout emblem */
+  --night: #0F1E35;
+  --cream: #F3E9D6;
+  --mist: #B3BFCD;
+  --ochre: #D9A144;
+  --ground-pt: #C98F3E;
+  --canopy-pt: #5E8F99;
+  --canopy-hi-pt: #A3C6C4;
+  --water-pt: #5687B0;
+
+  --paper: #F4ECDF;
+  --ink: #13213A;
+  --muted: #4E5B6B;
+  --link: #245E73;
+  --rust: #A33F27;
+  --teal: #2E6B7E;
+  --rule: #DCCDB5;
+  --focus: #245E73;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #131A16;
-    --ink: #E2E6DF;
-    --muted: #A3AEA6;
-    --rule: #2C3731;
-    --ground: #A88660;
-    --canopy: #6E9A6F;
-    --canopy-hi: #A6C29C;
-    --water: #6E9CB6;
-    --focus: #8CC2A9;
+    --paper: #0B1628;
+    --ink: #EEE4D1;
+    --muted: #A6B1BE;
+    --link: #8CC6D2;
+    --rust: #E58A6E;
+    --teal: #7FC0CC;
+    --rule: #24344C;
+    --focus: #D9A144;
   }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 
 body {
   margin: 0;
@@ -67,217 +81,429 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-.wrap {
-  max-width: 72rem;
-  margin: 0 auto;
-  padding-inline: clamp(1.25rem, 5vw, 3.5rem);
-}
-
-/* Intro */
-.intro {
-  padding-top: clamp(3.5rem, 11vw, 8.5rem);
-  padding-bottom: clamp(1.75rem, 4vw, 2.75rem);
-}
-
-.mark {
-  margin: 0 0 1rem -0.05em;
-  font-size: clamp(5rem, 18vw, 11.5rem);
-  font-weight: 600;
-  line-height: 0.86;
-  letter-spacing: -0.012em;
-}
-
-.spirit {
-  margin: 0 0 1.25rem;
-  font-size: clamp(1.5rem, 3.2vw, 2.25rem);
-  line-height: 1.2;
-  color: var(--muted);
-}
-
-.what {
-  margin: 0;
-  max-width: 30ch;
-  font-size: clamp(1.3125rem, 2.2vw, 1.5rem);
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-/* Lidar transect band */
-.transect {
-  height: clamp(150px, 22vw, 280px);
-}
-
-.transect canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-/* Tools */
-.tools {
-  padding-top: clamp(2.75rem, 6vw, 4.5rem);
-  padding-bottom: clamp(4rem, 10vw, 7rem);
-}
-
-.tools h2 {
-  margin: 0 0 0.3rem;
-  font-size: 2.25rem;
-  font-weight: 600;
-  line-height: 1.15;
-}
-
-.tools .note {
-  margin: 0 0 2.25rem;
-  color: var(--muted);
-}
-
-.group {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.9rem 2.5rem;
-  padding: 1.5rem 0 1.9rem;
-  border-top: 1px solid var(--rule);
-}
-
-.group h3 {
-  margin: 0;
-  font-size: 1.3125rem;
-  font-weight: 500;
-  line-height: 1.3;
-  color: var(--muted);
-}
-
-.group ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-  gap: 1.5rem 2.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.group a {
-  font-size: 1.3125rem;
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--ink);
-  text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-  text-decoration-color: var(--muted);
-  text-underline-offset: 0.2em;
-}
-
-.group a:hover {
-  text-decoration-thickness: 2px;
-  text-decoration-color: var(--ink);
-}
-
-.group a:focus-visible {
+a { color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, .btn:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
   border-radius: 2px;
 }
 
-.group li p {
-  margin: 0.3rem 0 0;
-  max-width: 44ch;
-  color: var(--muted);
+.vh {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-@media (min-width: 52rem) {
-  .group { grid-template-columns: 12.5rem 1fr; }
-  .group h3 { padding-top: 0.1rem; }
+.wrap {
+  max-width: 74rem;
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 5vw, 3.5rem);
 }
+
+/* Hero, on the emblem's night-river navy */
+.hero {
+  background: var(--night);
+  color: var(--cream);
+  --focus: #D9A144;
+}
+
+.hero-inner {
+  display: grid;
+  gap: 2rem 4rem;
+  align-items: center;
+  padding-top: clamp(2.5rem, 7vw, 5.5rem);
+  padding-bottom: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.emblem {
+  display: block;
+  width: min(64vw, 15rem);
+  height: auto;
+  margin: 0;
+}
+
+.mark {
+  margin: 0 0 0.6rem -0.04em;
+  font-size: clamp(4.25rem, 12vw, 8.5rem);
+  font-weight: 600;
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+}
+
+.expansion {
+  margin: 0 0 1.4rem;
+  max-width: 24ch;
+  font-size: clamp(1.3125rem, 2.4vw, 1.75rem);
+  line-height: 1.25;
+  color: var(--ochre);
+}
+
+.lede {
+  margin: 0 0 2rem;
+  max-width: 36ch;
+  font-size: clamp(1.1875rem, 1.9vw, 1.375rem);
+  line-height: 1.5;
+  color: var(--mist);
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; margin: 0; }
+
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.35rem 0.75rem;
+  border: 2px solid var(--ochre);
+  border-radius: 2px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.btn-primary { background: var(--ochre); color: var(--night); }
+.btn-primary:hover { background: #E7B661; border-color: #E7B661; }
+.btn-secondary { color: var(--cream); }
+.btn-secondary:hover { background: rgba(217, 161, 68, 0.14); }
+
+@media (min-width: 56rem) {
+  .hero-inner { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .emblem { order: 2; width: min(100%, 27rem); justify-self: end; }
+}
+
+.transect { height: clamp(110px, 15vw, 190px); }
+.transect canvas { display: block; width: 100%; height: 100%; }
+
+/* Intro */
+.intro { padding-top: clamp(3rem, 7vw, 5rem); padding-bottom: clamp(1rem, 3vw, 2rem); }
+.intro p { max-width: 64ch; margin: 0 0 1.25rem; }
+.intro .lead { font-size: clamp(1.25rem, 2vw, 1.4375rem); line-height: 1.5; }
+
+/* Tools */
+.tools { padding-top: clamp(2rem, 5vw, 3.5rem); padding-bottom: clamp(2.5rem, 6vw, 4rem); }
+
+h2 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 3.6vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.section-intro { max-width: 64ch; margin: 0 0 2.5rem; color: var(--muted); }
+
+.group { padding-top: 1.75rem; border-top: 2px solid var(--ink); margin-bottom: 3rem; }
+
+.group h3 {
+  margin: 0 0 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 2.5rem 2.25rem;
+}
+
+.tool { display: flex; flex-direction: column; }
+
+.shot {
+  display: block;
+  aspect-ratio: 8 / 5;
+  margin-bottom: 0.9rem;
+  border: 1px solid var(--rule);
+  background: var(--rule);
+  overflow: hidden;
+}
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.shot-coming {
+  display: grid;
+  place-items: center;
+  background: var(--night);
+  border-color: var(--rule);
+  color: var(--mist);
+  font-size: 1.0625rem;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.2rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.status::before { content: ""; width: 0.6rem; height: 0.6rem; flex: none; }
+.status-live { color: var(--teal); }
+.status-live::before { background: var(--teal); }
+.status-prototype { color: var(--muted); }
+.status-prototype::before { background: var(--ochre); }
+.status-coming { color: var(--rust); }
+.status-coming::before { background: var(--rust); }
+
+.tool h4 {
+  margin: 0 0 0.45rem;
+  font-size: 1.3125rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.tool .desc { margin: 0 0 0.6rem; }
+.tool .for { margin: 0 0 0.6rem; color: var(--muted); font-style: italic; }
+.tool .caveat { margin: 0 0 0.6rem; font-size: 1rem; color: var(--muted); }
+
+.tool .links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1.1rem;
+  margin: auto 0 0;
+  padding-top: 0.4rem;
+}
+
+.open {
+  display: inline-block;
+  padding: 0.45rem 1rem 0.5rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.open:hover { background: var(--ink); color: var(--paper); }
+
+/* Work with us, back on navy */
+.contact { background: var(--night); color: var(--cream); --focus: #D9A144; }
+.contact-inner { padding-top: clamp(3rem, 7vw, 4.5rem); padding-bottom: clamp(3rem, 7vw, 4.5rem); }
+.contact p { max-width: 58ch; margin: 0 0 1.5rem; color: var(--mist); }
+.contact .addr { margin: 1rem 0 0; font-size: 1rem; }
+
+/* Data note and footer */
+.data { padding-top: clamp(3rem, 6vw, 4rem); padding-bottom: 1rem; }
+.data h2 { font-size: 1.75rem; }
+.data p { max-width: 64ch; margin: 0 0 1rem; }
+
+footer { padding-bottom: 3rem; }
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.25rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+  margin-top: 2rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+.foot img { width: 3.25rem; height: 3.25rem; }
+.foot p { margin: 0; }
+.foot .name { color: var(--ink); font-weight: 600; font-size: 1.125rem; }
 </style>
 </head>
 <body>
 
-<header class="intro wrap">
-  <h1 class="mark">AGiKS</h1>
-  <p class="spirit">spirit of the land</p>
-  <p class="what">Land intelligence for conservation, practitioners and communities.</p>
+<header class="hero">
+  <div class="wrap hero-inner">
+    <img class="emblem" src="/agiks-emblem.webp" width="800" height="800" alt="AGiKS emblem: a brook trout leaping through waves and cattails inside a patterned ring">
+    <div>
+      <h1 class="mark">AGiKS</h1>
+      <p class="expansion">Advanced Geospatial Initiative for Kincentric Stewardship</p>
+      <p class="lede">Easy tools, powerful impact: maps, 3D models and field tools that read land from above and from the ground, built for partners, communities and practitioners.</p>
+      <p class="actions">
+        <a class="btn btn-primary" href="#tools">Browse free tools</a>
+        <a class="btn btn-secondary" href="#contact">Work with us</a>
+      </p>
+    </div>
+  </div>
+  <div class="transect" aria-hidden="true"><canvas id="transect"></canvas></div>
 </header>
 
-<div class="transect" aria-hidden="true"><canvas id="transect"></canvas></div>
-
-<main class="tools wrap">
-  <h2>Free tools</h2>
-  <p class="note">No account or sign-in needed.</p>
-
-  <section class="group" aria-labelledby="g-maps">
-    <h3 id="g-maps">Maps and data</h3>
-    <ul>
-      <li>
-        <a href="https://ryanpocasset.github.io/RIAvianFlux/">Rhode Island Avian Flux</a>
-        <p>Week-by-week bird use of Rhode Island's habitats, modeled from repeat eBird visits and mapped statewide.</p>
-      </li>
-      <li>
-        <a href="https://ryanpocasset.github.io/RInetworkWX/">Rhode Island Climate Data</a>
-        <p>Monthly temperature, precipitation, snowfall and degree days for the state, its five counties and NOAA stations.</p>
-      </li>
-      <li>
-        <a href="https://ryanpocasset.github.io/Quonochontaug/">Quonochontaug Pond</a>
-        <p>Water and algae testing, surface temperature since 1984, depth, bottom and shoreline, and where the pond's water comes from.</p>
-      </li>
-      <li>
-        <a href="https://ryanpocasset.github.io/RIDeerDensity/">Deer density prototype</a>
-        <p>Modeled white-tailed deer density across Rhode Island's forests.</p>
-      </li>
-    </ul>
+<main>
+  <section class="intro wrap" aria-label="About AGiKS">
+    <p class="lead">AGiKS pairs lidar (laser scans flown from aircraft), aerial photos back to 1939, satellite imagery and field surveys to show how land has changed and what it supports: forest structure, water, wildlife habitat, fire risk and farmland. It works across Rhode Island and southeastern Massachusetts in two ways: free tools that build capacity for nonprofits and communities, and mapping and planning services shaped around each partner's goals.</p>
+    <p>AGiKS is built to be easy to use. Every tool opens in a web browser, with no software to install and no GIS training needed. The results go straight to work: AGiKS maps help land trusts plan invasive treatments, fire districts see their wildfire exposure, foresters track how forests grow back and farmers find buyers. RIDEM's State Climate Office now publishes Rhode Island's climate data through AGiKS-built tools.</p>
   </section>
 
-  <section class="group" aria-labelledby="g-3d">
-    <h3 id="g-3d">Land in 3D</h3>
-    <ul>
-      <li>
-        <a href="https://ryanpocasset.github.io/DutchPatience3D/">Dutch and Patience Islands</a>
-        <p>Both islands from leaf-off and leaf-on lidar, with aerial imagery and land cover change since 2011.</p>
-      </li>
-      <li>
-        <a href="https://ryanpocasset.github.io/WoonasquatucketGreenway3D/">Woonasquatucket River Greenway</a>
-        <p>Greenway sites in 3D from 2022 lidar, with aerial imagery from 2012 to 2025.</p>
-      </li>
-      <li>
-        <a href="https://ryanpocasset.github.io/PulaskiSlashWall3D/">Pulaski slash wall</a>
-        <p>Forest regrowth inside a slash wall that keeps deer out, against the browsed ground beside it, from before the 2022 cut to today.</p>
-      </li>
-    </ul>
+  <section class="tools wrap" id="tools" aria-labelledby="tools-h">
+    <h2 id="tools-h">Free tools</h2>
+    <p class="section-intro">Free maps and tools for partners, communities and practitioners, open to anyone. No account, software or GIS skills needed: each one opens in a new tab, and several refresh on their own as new data comes in.</p>
+
+    <section class="group" aria-labelledby="cat-water-and-climate">
+      <h3 id="cat-water-and-climate">Water and climate</h3>
+      <div class="cards">
+        <article class="tool">
+          <a class="shot" href="https://dem.ri.gov/environmental-protection-bureau/air-resources/climatology/data-and-maps" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/tool-climate.webp" alt="Station map of Rhode Island&#x27;s NOAA weather stations" width="800" height="500" loading="lazy" decoding="async"></a>
+          <p class="status status-live">Live</p>
+          <h4>Rhode Island Climate Data</h4>
+          <p class="desc">Rhode Island&#x27;s weather records, now published on RIDEM&#x27;s State Climate Office pages: a map of NOAA weather stations with current and historical coverage, monthly temperature, precipitation, snowfall, and heating and cooling degree days (how much heating or cooling each month called for) for every active station, and monthly state and county maps back to 1895. Built by AGiKS for RIDEM&#x27;s climatology program, it updates on its own as NOAA releases new data.</p>
+          <p class="for">For farmers, planners and researchers</p>
+          <p class="links"><a class="open" href="https://dem.ri.gov/environmental-protection-bureau/air-resources/climatology/data-and-maps" target="_blank" rel="noopener">Open data and maps<span class="vh"> Rhode Island Climate Data (opens in a new tab)</span></a>
+            <a class="more" href="https://dem.ri.gov/environmental-protection-bureau/air-resources/climatology/station-data" target="_blank" rel="noopener">Station data<span class="vh"> (opens in a new tab)</span></a>
+            <a class="more" href="https://dem.ri.gov/environmental-protection-bureau/air-resources/climatology/climate-maps" target="_blank" rel="noopener">State and county maps<span class="vh"> (opens in a new tab)</span></a>
+          </p>
+        </article>
+        <article class="tool">
+          <a class="shot" href="https://ryanpocasset.github.io/WatuppaSourceMap/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/tool-watuppa.webp" alt="Pollution source records mapped around North Watuppa Pond and Fall River" width="800" height="500" loading="lazy" decoding="async"></a>
+          <p class="status status-live">Live</p>
+          <h4>Watuppa Ponds and Pocasset Swamp: pollution sources</h4>
+          <p class="desc">Maps every state and EPA record of cleanups, brownfields, waste, toxic releases, fuel tanks, discharge permits and outfall pipes around the Watuppa Ponds, Stafford Pond, Sucker Brook and the Pocasset Cedar Swamp (Fall River and Westport, MA, and Tiverton, RI), sorted by where each site&#x27;s runoff drains. Drinking-water protection areas, monitoring stations and land use from 1971 to 2020 are on the map too.</p>
+          <p class="for">For watershed groups, researchers and residents</p>
+          <p class="links"><a class="open" href="https://ryanpocasset.github.io/WatuppaSourceMap/" target="_blank" rel="noopener">Open<span class="vh"> Watuppa Ponds and Pocasset Swamp: pollution sources (opens in a new tab)</span></a>
+          </p>
+        </article>
+        <article class="tool">
+          <a class="shot" href="https://ryanpocasset.github.io/Quonochontaug/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/tool-quonochontaug.webp" alt="Quonochontaug Pond depth zones over aerial imagery" width="800" height="500" loading="lazy" decoding="async"></a>
+          <p class="status status-live">Live</p>
+          <h4>Quonochontaug Pond</h4>
+          <p class="desc">Quonochontaug Pond in Westerly and Charlestown, mapped for anyone who uses or cares for it: algae and water testing from 2006 to 2024, surface temperature since 1984, depth, bottom and shoreline, and the water flowing in from the ocean, groundwater and streams. A 3D tab shows the pond floor, the barrier and shore, every tree 5 meters (16 feet) and taller, and sea-level rise.</p>
+          <p class="for">For residents, pond users and researchers</p>
+          <p class="links"><a class="open" href="https://ryanpocasset.github.io/Quonochontaug/" target="_blank" rel="noopener">Open<span class="vh"> Quonochontaug Pond (opens in a new tab)</span></a>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="group" aria-labelledby="cat-wildlife-and-habitat">
+      <h3 id="cat-wildlife-and-habitat">Wildlife and habitat</h3>
+      <div class="cards">
+        <article class="tool">
+          <a class="shot" href="https://ryanpocasset.github.io/RIAvianFlux/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/tool-avianflux.webp" alt="Weekly habitat change table from Rhode Island Avian Flux" width="800" height="500" loading="lazy" decoding="async"></a>
+          <p class="status status-prototype">Prototype</p>
+          <h4>Rhode Island Avian Flux</h4>
+          <p class="desc">Shows how birds use Rhode Island&#x27;s habitats week by week. Repeat eBird checklists from established birding hotspots feed a model that maps where each species is likely using the landscape this week and how that changed from last week. Search for a species, or pick a group of birds, to map it.</p>
+          <p class="for">For birders, land managers and researchers</p>
+          <p class="caveat">Prototype: still being tested. Not for regulatory use, so check conditions in the field.</p>
+          <p class="links"><a class="open" href="https://ryanpocasset.github.io/RIAvianFlux/" target="_blank" rel="noopener">Open<span class="vh"> Rhode Island Avian Flux (opens in a new tab)</span></a>
+          </p>
+        </article>
+        <article class="tool">
+          <a class="shot" href="https://ryanpocasset.github.io/RINativeSwap/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/tool-nativeswap.webp" alt="Swap finder in Native Plant Swaps for Rhode Island" width="800" height="500" loading="lazy" decoding="async"></a>
+          <p class="status status-live">Live</p>
+          <h4>Native Plant Swaps for Rhode Island</h4>
+          <p class="desc">Spot the invasive plants in your yard, see why they&#x27;re a problem, choose a native plant that does the same job, and find where to buy it close to home.</p>
+          <p class="for">For homeowners, gardeners and landscapers</p>
+          <p class="links"><a class="open" href="https://ryanpocasset.github.io/RINativeSwap/" target="_blank" rel="noopener">Open<span class="vh"> Native Plant Swaps for Rhode Island (opens in a new tab)</span></a>
+          </p>
+        </article>
+        <article class="tool">
+          <div class="shot shot-coming" aria-hidden="true"><span>In development</span></div>
+          <p class="status status-coming">Coming</p>
+          <h4>Vernal Pool Map (AGIKS-Omega)</h4>
+          <p class="desc">A statewide map of likely vernal pools, the small seasonal ponds that wood frogs and spotted salamanders need to breed, found with lidar and leaf-off aerial photos.</p>
+          <p class="for">For land trusts, agencies and conservation commissions</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="group" aria-labelledby="cat-forests-and-land">
+      <h3 id="cat-forests-and-land">Forests and land</h3>
+      <div class="cards">
+        <article class="tool">
+          <a class="shot" href="https://ryanpocasset.github.io/DutchPatience3D/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/tool-dutchpatience.webp" alt="3D lidar model of Dutch Island with its tallest trees labeled" width="800" height="500" loading="lazy" decoding="async"></a>
+          <p class="status status-live">Live</p>
+          <h4>Dutch &amp; Patience Islands in 3D (AGIKS-psi)</h4>
+          <p class="desc">A 3D model of Dutch and Patience Islands in Narragansett Bay, built from lidar and aerial photos. Every tree 5 meters (16 feet) and taller is mapped. Click any tree to look at it on its own, or color the islands by land cover, tree height, leaf type, tree condition or growth from 2011 to 2022.</p>
+          <p class="for">For land managers, educators and researchers</p>
+          <p class="links"><a class="open" href="https://ryanpocasset.github.io/DutchPatience3D/" target="_blank" rel="noopener">Open<span class="vh"> Dutch &amp; Patience Islands in 3D (AGIKS-psi) (opens in a new tab)</span></a>
+          </p>
+        </article>
+        <article class="tool">
+          <a class="shot" href="https://ryanpocasset.github.io/PulaskiSlashWall3D/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/tool-pulaski.webp" alt="3D view of the slash-wall cut with aerial imagery draped on lidar" width="800" height="500" loading="lazy" decoding="async"></a>
+          <p class="status status-live">Live</p>
+          <h4>Pulaski Slash Wall in 3D (AGIKS-psi)</h4>
+          <p class="desc">A 3D before-and-after of RIDEM&#x27;s 2022 slash-wall cut in the George Washington Management Area. It tracks how the forest grows back where a wall built from the cut treetops and branches keeps deer out, compared with the browsed ground beside it.</p>
+          <p class="for">For foresters, land managers and educators</p>
+          <p class="links"><a class="open" href="https://ryanpocasset.github.io/PulaskiSlashWall3D/" target="_blank" rel="noopener">Open<span class="vh"> Pulaski Slash Wall in 3D (AGIKS-psi) (opens in a new tab)</span></a>
+          </p>
+        </article>
+        <article class="tool">
+          <a class="shot" href="https://ryanpocasset.github.io/WoonasquatucketGreenway3D/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/tool-woonasquatucket.webp" alt="3D lidar model of Greenway parks along the Woonasquatucket River" width="800" height="500" loading="lazy" decoding="async"></a>
+          <p class="status status-live">Live</p>
+          <h4>Woonasquatucket River Greenway in 3D (AGIKS-psi)</h4>
+          <p class="desc">The Woonasquatucket River Watershed Council&#x27;s Greenway sites in 3D, including Westcott Park and the Leo Bouchard Conservation Center: a tree inventory from lidar, canopy change since 2011, open space for planting and a calculator for canopy goals.</p>
+          <p class="for">For urban foresters, watershed groups and planners</p>
+          <p class="links"><a class="open" href="https://ryanpocasset.github.io/WoonasquatucketGreenway3D/" target="_blank" rel="noopener">Open<span class="vh"> Woonasquatucket River Greenway in 3D (AGIKS-psi) (opens in a new tab)</span></a>
+          </p>
+        </article>
+        <article class="tool">
+          <a class="shot" href="https://ryanpocasset.github.io/WesterlyLandTrust/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/tool-wlt.webp" alt="Westerly Land Trust properties mapped over aerial imagery" width="800" height="500" loading="lazy" decoding="async"></a>
+          <p class="status status-live">Live</p>
+          <h4>Westerly Land Trust Historic Landscape Map</h4>
+          <p class="desc">Westerly Land Trust&#x27;s 26 properties, about 1,990 acres, through time: aerial photos from 1939, the early 1950s and 1962 beside today&#x27;s, with historic grassland, conifers, forest standing since 1939 and landforms mapped from lidar.</p>
+          <p class="for">For land trusts, stewards and local historians</p>
+          <p class="links"><a class="open" href="https://ryanpocasset.github.io/WesterlyLandTrust/" target="_blank" rel="noopener">Open<span class="vh"> Westerly Land Trust Historic Landscape Map (opens in a new tab)</span></a>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="group" aria-labelledby="cat-farms-and-food">
+      <h3 id="cat-farms-and-food">Farms and food</h3>
+      <div class="cards">
+        <article class="tool">
+          <a class="shot" href="https://ryanpocasset.github.io/RIFarmToInstitution/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/tool-farm2inst.webp" alt="Front page of the RI Farm-to-Institution Navigator" width="800" height="500" loading="lazy" decoding="async"></a>
+          <p class="status status-live">Live</p>
+          <h4>RI Farm-to-Institution Navigator</h4>
+          <p class="desc">For Rhode Island farmers, ranchers, growers and fishers who want to sell to schools, colleges, hospitals, state facilities and food banks. Pick a county to see what&#x27;s grown there, who buys and who can help, then check what each buyer will ask of you and work out whether a case price pays.</p>
+          <p class="for">For farmers, ranchers, growers and fishers</p>
+          <p class="links"><a class="open" href="https://ryanpocasset.github.io/RIFarmToInstitution/" target="_blank" rel="noopener">Open<span class="vh"> RI Farm-to-Institution Navigator (opens in a new tab)</span></a>
+          </p>
+        </article>
+        <article class="tool">
+          <a class="shot" href="https://ryanpocasset.github.io/OceanHourFarm/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/tool-oceanhour.webp" alt="Ocean Hour Farm fields with land cover and water flow paths" width="800" height="500" loading="lazy" decoding="async"></a>
+          <p class="status status-live">Live</p>
+          <h4>Ocean Hour Farm Map</h4>
+          <p class="desc">Ocean Hour Farm&#x27;s two fields on Newport Neck: land cover, ledge and soils, and how water moves from the fields to Brenton Cove and Rhode Island Sound, with flow paths, travel times and storm runoff. Map stories, with aerial photos back to 1939, tie the ground to its people and its water.</p>
+          <p class="for">For farmers, educators and land stewards</p>
+          <p class="links"><a class="open" href="https://ryanpocasset.github.io/OceanHourFarm/" target="_blank" rel="noopener">Open<span class="vh"> Ocean Hour Farm Map (opens in a new tab)</span></a>
+          </p>
+        </article>
+      </div>
+    </section>
   </section>
 
-  <section class="group" aria-labelledby="g-grow">
-    <h3 id="g-grow">Growers and gardeners</h3>
-    <ul>
-      <li>
-        <a href="https://ryanpocasset.github.io/RINativeSwap/">Native plant swaps</a>
-        <p>Swap invasive landscape plants for Rhode Island natives that do the same job, and find where to buy them locally.</p>
-      </li>
-      <li>
-        <a href="https://ryanpocasset.github.io/RIFarmToInstitution/">RI Farm-to-Institution Navigator</a>
-        <p>Schools, colleges, hospitals and food banks that buy from farms, what each one requires, and a case-price calculator.</p>
-      </li>
-      <li>
-        <a href="https://ryanpocasset.github.io/pplt-grants/">Grants and funding</a>
-        <p>Grant, bank foundation, corporate and farm funding lists for Rhode Island, Massachusetts and Connecticut.</p>
-      </li>
-    </ul>
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap contact-inner">
+      <h2 id="contact-h">Work with us</h2>
+      <p>To ask about a project or get help with a free tool, email Ryan. Include your name, your organization and a few lines about your project.</p>
+      <p class="actions"><a class="btn btn-primary" id="mail" href="#contact">Email Ryan</a></p>
+      <p class="addr" id="addr"><noscript>ryan at agiks dot org</noscript></p>
+    </div>
   </section>
 
-  <section class="group" aria-labelledby="g-exam">
-    <h3 id="g-exam">Exam prep</h3>
-    <ul>
-      <li>
-        <a href="https://ryanpocasset.github.io/InvasivesCertExam/">RI Pesticide Exam Prep</a>
-        <p>Practice questions, mock exams and calibration drills for the commercial applicator license and Category 2 Forest exams.</p>
-      </li>
-      <li>
-        <a href="https://ryanpocasset.github.io/LeadInspectorExam/">RI Lead Inspector Exam Prep</a>
-        <p>Practice questions, mock exams, field calculators and an apprenticeship tracker.</p>
-      </li>
-    </ul>
+  <section class="data wrap" aria-labelledby="data-h">
+    <h2 id="data-h">Sensitive data</h2>
+    <p>Public tools never include cultural sites, sensitive species locations or landowner information. That detail stays with AGiKS and the partner who shared it. Partners and Tribal governance decide what is shared, following the <a href="https://www.gida-global.org/careprinciples">CARE Principles for Indigenous Data Governance</a>.</p>
   </section>
 </main>
 
+<footer class="wrap">
+  <div class="foot">
+    <img src="/icon-192.png" width="52" height="52" alt="">
+    <div>
+      <p class="name">AGiKS</p>
+      <p>spirit of the land</p>
+    </div>
+    <p>Free to use. All rights reserved. Cite as AGiKS.</p>
+  </div>
+</footer>
+
 <script>
+/* Email button: the address is assembled here so it is not sitting in the page source. */
+(function () {
+  var a = ['ryan', 'agiks.org'].join('@');
+  var body = 'Name:\nOrganization:\nWhat can we help with?\nTell us about your project:\n';
+  var btn = document.getElementById('mail');
+  if (btn) {
+    btn.href = 'mailto:' + a + '?subject=' + encodeURIComponent('AGIKS inquiry') + '&body=' + encodeURIComponent(body);
+    btn.textContent = 'Email ' + a;
+  }
+  var addr = document.getElementById('addr');
+  if (addr) addr.textContent = 'Opens your email app with a short template.';
+})();
+
 /* A stippled lidar transect: ground, canopy and water returns. Drawn, not real data. */
 (function () {
   var canvas = document.getElementById('transect');
@@ -307,10 +533,10 @@ body {
 
     var css = getComputedStyle(document.documentElement);
     var C = {
-      ground: css.getPropertyValue('--ground').trim(),
-      canopy: css.getPropertyValue('--canopy').trim(),
-      hi: css.getPropertyValue('--canopy-hi').trim(),
-      water: css.getPropertyValue('--water').trim()
+      ground: css.getPropertyValue('--ground-pt').trim(),
+      canopy: css.getPropertyValue('--canopy-pt').trim(),
+      hi: css.getPropertyValue('--canopy-hi-pt').trim(),
+      water: css.getPropertyValue('--water-pt').trim()
     };
 
     var r = rng(20261219);
@@ -335,9 +561,12 @@ body {
       if (t > a && t < b) y += Math.pow(Math.sin((t - a) / (b - a) * Math.PI), 1.6) * H * 0.22;
       return Math.min(y, H - 2);
     }
+    function canopyH(t) {
+      return 0.30 + 0.10 * Math.sin(t * 6.283 * 1.3 + p1) + 0.05 * Math.sin(t * 6.283 * 3.7 + p2);
+    }
 
-    // Ground and water returns
-    for (var x = 0; x < W; x += 1.5) {
+    var x, gy, i, yy, n;
+    for (x = 0; x < W; x += 1.5) {
       var g = ground(x);
       if (g > waterY) {
         if (r() < 0.10) dot(x, g + gauss() * 0.6, 1.3, C.ground);
@@ -348,13 +577,9 @@ body {
       }
     }
 
-    // Vegetation returns: overlapping crowns, most returns near the canopy surface
-    function canopyH(t) {
-      return 0.30 + 0.10 * Math.sin(t * 6.283 * 1.3 + p1) + 0.05 * Math.sin(t * 6.283 * 3.7 + p2);
-    }
     x = 2 + r() * 6;
     while (x < W) {
-      var gy = ground(x), i, yy, n;
+      gy = ground(x);
       if (gy > waterY) { x += 5; continue; }
       if (gy > waterY - H * 0.035) {
         n = 8 + Math.floor(r() * 12);
@@ -389,7 +614,6 @@ body {
       }
     }
 
-    // Understory returns between the ground and the canopy, thinning with height
     for (x = 0; x < W; x += 2.5) {
       gy = ground(x);
       if (gy > waterY - H * 0.035 || r() > 0.35) continue;
@@ -403,9 +627,6 @@ body {
   } else {
     window.addEventListener('resize', function () { draw(false); });
   }
-  var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
-  if (mq && mq.addEventListener) mq.addEventListener('change', function () { draw(true); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { draw(true); });
 })();
 </script>
 </body>
