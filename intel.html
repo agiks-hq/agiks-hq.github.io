@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Intelligence Support | AGIKS</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="AGIKS Intelligence Support: a needs assessment for federal contractors covering map needs, data needs and contract support.">
+<meta name="description" content="AGIKS Intelligence Support: a needs assessment for federal contractors. Scope your company and the maps, data and contract support you need to bid on and win work.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agiks.org/intel">
 <meta property="og:title" content="Intelligence Support | AGIKS">
-<meta property="og:description" content="A needs assessment for federal contractors: map needs, data needs and contract support.">
+<meta property="og:description" content="A needs assessment for federal contractors: your company, and the maps, data and contract support you need to bid on and win work.">
 <meta property="og:image" content="https://agiks.org/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0F1E35">
@@ -46,7 +46,7 @@
   <div class="wrap">
     <p class="eyebrow">Needs assessment for federal contractors</p>
     <h1>Intelligence Support</h1>
-    <p>Tell us about the work and what it needs from AGIKS: maps, data and contract support. Your answers go straight to Ryan Healey.</p>
+    <p>Tell us about your company and the work you're after. AGIKS supports your bids and your access to work with maps, data and contract support. Your answers go straight to Ryan Healey.</p>
   </div>
   <div class="transect" aria-hidden="true"><canvas id="transect"></canvas></div>
 </header>
@@ -55,7 +55,7 @@
   <nav class="stepper" id="stepper" aria-label="Sections of the assessment">
     <ol>
       <li><button type="button" data-go="0"><span class="n">1</span> <span class="t">You</span></button></li>
-      <li><button type="button" data-go="1"><span class="n">2</span> <span class="t">The work</span></button></li>
+      <li><button type="button" data-go="1"><span class="n">2</span> <span class="t">Company</span></button></li>
       <li><button type="button" data-go="2"><span class="n">3</span> <span class="t">Maps</span></button></li>
       <li><button type="button" data-go="3"><span class="n">4</span> <span class="t">Data</span></button></li>
       <li><button type="button" data-go="4"><span class="n">5</span> <span class="t">Contract</span></button></li>
@@ -69,8 +69,8 @@
     <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
 
     <!-- 1. About you -->
-    <section class="step" data-title="Company" aria-labelledby="s1-h">
-      <h2 id="s1-h" tabindex="-1">About you and your company</h2>
+    <section class="step" data-title="Contact" aria-labelledby="s1-h">
+      <h2 id="s1-h" tabindex="-1">About you</h2>
       <p class="form-note">Six short sections. Only fields marked * are needed. Answers are kept in this browser as you go, so you can finish later. Leave out CUI, classified and export-controlled information.</p>
       <fieldset>
         <legend>Contact</legend>
@@ -87,13 +87,71 @@
           <label>Company website<input name="Company website" inputmode="url" autocomplete="url" maxlength="200" placeholder="example.com"></label>
         </div>
       </fieldset>
+      <p class="form-error" role="alert" hidden></p>
+      <div class="step-nav"><span></span><button class="btn btn-primary" type="button" data-next>Next: your company</button></div>
+    </section>
+
+    <!-- 2. Your company -->
+    <section class="step" data-title="Company" aria-labelledby="s2-h" hidden>
+      <h2 id="s2-h" tabindex="-1">Your company</h2>
+      <p class="form-note">The company as a whole: what it does, where it bids and what stands between it and more work.</p>
+      <fieldset>
+        <legend>What you do</legend>
+        <label>What does your company do? *<span class="hint">Core services, the agencies and clients you work for, and the work you want to grow into.</span><textarea name="What the company does" rows="5" maxlength="2000" required data-need="a short description of your company"></textarea></label>
+        <p class="sublegend" id="lines-l">Lines of work</p>
+        <div class="checks" role="group" aria-labelledby="lines-l">
+          <label class="check"><input type="checkbox" name="Lines of work" value="IT and cybersecurity"> IT and cybersecurity</label>
+          <label class="check"><input type="checkbox" name="Lines of work" value="Engineering and construction"> Engineering and construction</label>
+          <label class="check"><input type="checkbox" name="Lines of work" value="Environmental services"> Environmental services</label>
+          <label class="check"><input type="checkbox" name="Lines of work" value="Natural resources and land management"> Natural resources and land management</label>
+          <label class="check"><input type="checkbox" name="Lines of work" value="GIS, mapping and remote sensing"> GIS, mapping and remote sensing</label>
+          <label class="check"><input type="checkbox" name="Lines of work" value="Energy"> Energy</label>
+          <label class="check"><input type="checkbox" name="Lines of work" value="Facilities and operations"> Facilities and operations</label>
+          <label class="check"><input type="checkbox" name="Lines of work" value="Agriculture"> Agriculture</label>
+          <label class="check"><input type="checkbox" name="Lines of work" value="Professional and management services"> Professional and management services</label>
+          <label class="check"><input type="checkbox" name="Lines of work" value="Research and development"> Research and development</label>
+          <label class="check"><input type="checkbox" name="Lines of work" value="Other"> Other</label>
+        </div>
+        <div class="row2">
+          <label>Employees
+            <select name="Employees">
+              <option value="">Choose one</option>
+              <option>1 to 10</option>
+              <option>11 to 50</option>
+              <option>51 to 250</option>
+              <option>251 to 1,000</option>
+              <option>More than 1,000</option>
+            </select>
+          </label>
+          <label>Years in federal contracting
+            <select name="Years in federal contracting">
+              <option value="">Choose one</option>
+              <option>Not yet</option>
+              <option>Under 2 years</option>
+              <option>2 to 5 years</option>
+              <option>5 to 10 years</option>
+              <option>More than 10 years</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
       <fieldset>
         <legend>Federal registration</legend>
         <div class="row2">
+          <label>SAM.gov registration
+            <select name="SAM.gov registration">
+              <option value="">Choose one</option>
+              <option>Active</option>
+              <option>In progress</option>
+              <option>Not registered yet</option>
+            </select>
+          </label>
           <label>UEI<input name="UEI" maxlength="12" autocapitalize="characters" spellcheck="false" placeholder="12 characters, from SAM.gov"></label>
-          <label>CAGE code<input name="CAGE code" maxlength="5" autocapitalize="characters" spellcheck="false"></label>
         </div>
-        <label>NAICS codes for this work<input name="NAICS codes" maxlength="200" placeholder="For example, 541370, 541620"></label>
+        <div class="row2">
+          <label>CAGE code<input name="CAGE code" maxlength="5" autocapitalize="characters" spellcheck="false"></label>
+          <label>NAICS codes<input name="NAICS codes" maxlength="200" placeholder="For example, 541370, 541620"></label>
+        </div>
         <p class="sublegend" id="size-l">Business size and status</p>
         <div class="checks" role="group" aria-labelledby="size-l">
           <label class="check"><input type="checkbox" name="Business size and status" value="Small business"> Small business</label>
@@ -104,113 +162,84 @@
           <label class="check"><input type="checkbox" name="Business size and status" value="Large business"> Large business</label>
         </div>
       </fieldset>
-      <p class="form-error" role="alert" hidden></p>
-      <div class="step-nav"><span></span><button class="btn btn-primary" type="button" data-next>Next: the work</button></div>
-    </section>
-
-    <!-- 2. The work -->
-    <section class="step" data-title="The work" aria-labelledby="s2-h" hidden>
-      <h2 id="s2-h" tabindex="-1">The work</h2>
       <fieldset>
-        <legend>The project or opportunity</legend>
-        <label>What's the work? *<span class="hint">The problem the agency needs solved, and where AGIKS might fit.</span><textarea name="Summary" rows="5" maxlength="2000" required data-need="a short description of the work"></textarea></label>
-        <div class="row2">
-          <label>Agency or client
-            <select name="Agency">
-              <option value="">Choose one</option>
-              <option>USDA Forest Service</option>
-              <option>Bureau of Land Management</option>
-              <option>National Park Service</option>
-              <option>U.S. Fish and Wildlife Service</option>
-              <option>Bureau of Indian Affairs</option>
-              <option>Natural Resources Conservation Service</option>
-              <option>U.S. Geological Survey</option>
-              <option>Bureau of Reclamation</option>
-              <option>U.S. Army Corps of Engineers</option>
-              <option>Department of Defense installation or command</option>
-              <option>NOAA</option>
-              <option>Environmental Protection Agency</option>
-              <option>FEMA</option>
-              <option>Department of Energy</option>
-              <option>Federal Highway Administration</option>
-              <option>A state agency using federal funds</option>
-              <option>Other, or several</option>
-            </select>
-          </label>
-          <label>Office, region or program<input name="Office, region or program" maxlength="160" placeholder="For example, a region, district or installation"></label>
+        <legend>Where you bid</legend>
+        <p class="sublegend" id="agency-l">Agencies you work for or want to</p>
+        <div class="checks" role="group" aria-labelledby="agency-l">
+          <label class="check"><input type="checkbox" name="Agencies" value="Department of Defense"> Department of Defense</label>
+          <label class="check"><input type="checkbox" name="Agencies" value="U.S. Army Corps of Engineers"> U.S. Army Corps of Engineers</label>
+          <label class="check"><input type="checkbox" name="Agencies" value="Interior: BLM, NPS, FWS, BIA, USGS"> Interior: BLM, NPS, FWS, BIA, USGS</label>
+          <label class="check"><input type="checkbox" name="Agencies" value="USDA: Forest Service, NRCS"> USDA: Forest Service, NRCS</label>
+          <label class="check"><input type="checkbox" name="Agencies" value="NOAA and Commerce"> NOAA and Commerce</label>
+          <label class="check"><input type="checkbox" name="Agencies" value="EPA"> EPA</label>
+          <label class="check"><input type="checkbox" name="Agencies" value="Department of Energy"> Department of Energy</label>
+          <label class="check"><input type="checkbox" name="Agencies" value="Homeland Security and FEMA"> Homeland Security and FEMA</label>
+          <label class="check"><input type="checkbox" name="Agencies" value="Transportation"> Transportation</label>
+          <label class="check"><input type="checkbox" name="Agencies" value="Veterans Affairs"> Veterans Affairs</label>
+          <label class="check"><input type="checkbox" name="Agencies" value="GSA"> GSA</label>
+          <label class="check"><input type="checkbox" name="Agencies" value="NASA"> NASA</label>
+          <label class="check"><input type="checkbox" name="Agencies" value="State and local agencies using federal funds"> State and local agencies using federal funds</label>
+          <label class="check"><input type="checkbox" name="Agencies" value="Other"> Other</label>
+        </div>
+        <p class="sublegend" id="vehicle-l">Contract vehicles you hold</p>
+        <div class="checks" role="group" aria-labelledby="vehicle-l">
+          <label class="check"><input type="checkbox" name="Contract vehicles held" value="GSA Multiple Award Schedule"> GSA Multiple Award Schedule</label>
+          <label class="check"><input type="checkbox" name="Contract vehicles held" value="A governmentwide vehicle such as OASIS+, SEWP or Alliant"> A governmentwide vehicle such as OASIS+, SEWP or Alliant</label>
+          <label class="check"><input type="checkbox" name="Contract vehicles held" value="An agency IDIQ or BPA"> An agency IDIQ or BPA</label>
+          <label class="check"><input type="checkbox" name="Contract vehicles held" value="Prime on standalone contracts"> Prime on standalone contracts</label>
+          <label class="check"><input type="checkbox" name="Contract vehicles held" value="Subcontracts only"> Subcontracts only</label>
+          <label class="check"><input type="checkbox" name="Contract vehicles held" value="None yet"> None yet</label>
         </div>
         <div class="row2">
-          <label>Stage
-            <select name="Stage">
-              <option value="">Choose one</option>
-              <option>Market research or sources sought</option>
-              <option>Building a team before the solicitation</option>
-              <option>Writing a proposal now</option>
-              <option>Awarded and starting up</option>
-              <option>Under way and need help now</option>
-            </select>
-          </label>
-          <label>Solicitation or contract number<input name="Solicitation or contract number" maxlength="80" placeholder="Public numbers only"></label>
+          <label>Vehicle names<input name="Contract vehicle names" maxlength="200"></label>
+          <label>Where you want to work<input name="Where you want to work" maxlength="200" placeholder="States or regions"></label>
         </div>
-        <div class="row2">
-          <label>Contract type or vehicle
-            <select name="Contract type">
-              <option value="">Choose one</option>
-              <option>IDIQ or task order</option>
-              <option>GSA Multiple Award Schedule</option>
-              <option>Blanket purchase agreement</option>
-              <option>Stand-alone contract</option>
-              <option>Cooperative agreement or grant</option>
-              <option>Subcontract under another prime</option>
-              <option>Not sure yet</option>
-            </select>
-          </label>
-          <label>AGIKS's share of the budget
-            <select name="Budget for AGIKS's part">
-              <option value="">Choose one</option>
-              <option>Under $25,000</option>
-              <option>$25,000 to $100,000</option>
-              <option>$100,000 to $250,000</option>
-              <option>$250,000 to $1 million</option>
-              <option>Over $1 million</option>
-              <option>Not set yet</option>
-            </select>
-          </label>
-        </div>
-        <p class="sublegend" id="fit-l">How AGIKS would fit</p>
-        <div class="checks" role="group" aria-labelledby="fit-l">
-          <label class="check"><input type="checkbox" name="How AGIKS would fit" value="Subcontractor"> Subcontractor</label>
-          <label class="check"><input type="checkbox" name="How AGIKS would fit" value="Teaming partner on the proposal"> Teaming partner on the proposal</label>
-          <label class="check"><input type="checkbox" name="How AGIKS would fit" value="Technical advisor or reviewer"> Technical advisor or reviewer</label>
-          <label class="check"><input type="checkbox" name="How AGIKS would fit" value="Deliverables only: maps, data, models"> Deliverables only: maps, data, models</label>
-          <label class="check"><input type="checkbox" name="How AGIKS would fit" value="Field crew"> Field crew</label>
-          <label class="check"><input type="checkbox" name="How AGIKS would fit" value="Training"> Training</label>
-          <label class="check"><input type="checkbox" name="How AGIKS would fit" value="Not sure yet"> Not sure yet</label>
-        </div>
+        <label>Recent federal work<span class="hint">Contracts or task orders from the last five years, as prime or sub.</span><textarea name="Recent federal work" rows="4" maxlength="1500"></textarea></label>
       </fieldset>
       <fieldset>
-        <legend>Timing</legend>
+        <legend>Finding and winning work</legend>
+        <p class="sublegend" id="find-l">How you find opportunities now</p>
+        <div class="checks" role="group" aria-labelledby="find-l">
+          <label class="check"><input type="checkbox" name="How you find opportunities" value="SAM.gov searches"> SAM.gov searches</label>
+          <label class="check"><input type="checkbox" name="How you find opportunities" value="A paid service such as GovWin or Bloomberg Government"> A paid service such as GovWin or Bloomberg Government</label>
+          <label class="check"><input type="checkbox" name="How you find opportunities" value="Agency forecasts and industry days"> Agency forecasts and industry days</label>
+          <label class="check"><input type="checkbox" name="How you find opportunities" value="Primes and teaming partners"> Primes and teaming partners</label>
+          <label class="check"><input type="checkbox" name="How you find opportunities" value="Repeat clients"> Repeat clients</label>
+          <label class="check"><input type="checkbox" name="How you find opportunities" value="No steady way yet"> No steady way yet</label>
+        </div>
         <div class="row2">
-          <label>Proposal due<input name="Proposal due" type="date"></label>
-          <label>Work would start<input name="Work would start" maxlength="60" placeholder="Month and year"></label>
+          <label>Bids a year
+            <select name="Bids a year">
+              <option value="">Choose one</option>
+              <option>None yet</option>
+              <option>1 to 5</option>
+              <option>6 to 20</option>
+              <option>More than 20</option>
+            </select>
+          </label>
+          <label>Who writes your proposals
+            <select name="Who writes proposals">
+              <option value="">Choose one</option>
+              <option>Our own staff</option>
+              <option>Outside consultants</option>
+              <option>Both</option>
+              <option>No one yet</option>
+            </select>
+          </label>
         </div>
-        <label>Period of performance<input name="Period of performance" maxlength="120" placeholder="For example, a base year and two option years"></label>
-      </fieldset>
-      <fieldset>
-        <legend>Place</legend>
-        <div class="row2">
-          <label>Where the work is<input name="Where" maxlength="200" placeholder="States, forests, installations or watersheds"></label>
-          <label>Size of the area<input name="Area size" maxlength="80" placeholder="For example, 40,000 acres"></label>
+        <p class="sublegend" id="gap-l">What gets in the way of more work</p>
+        <div class="checks" role="group" aria-labelledby="gap-l">
+          <label class="check"><input type="checkbox" name="What gets in the way" value="Finding the right opportunities"> Finding the right opportunities</label>
+          <label class="check"><input type="checkbox" name="What gets in the way" value="Expertise outside our core"> Expertise outside our core</label>
+          <label class="check"><input type="checkbox" name="What gets in the way" value="Past performance in this kind of work"> Past performance in this kind of work</label>
+          <label class="check"><input type="checkbox" name="What gets in the way" value="Not on the right contract vehicle"> Not on the right contract vehicle</label>
+          <label class="check"><input type="checkbox" name="What gets in the way" value="Certifications or licenses"> Certifications or licenses</label>
+          <label class="check"><input type="checkbox" name="What gets in the way" value="Field or staff capacity"> Field or staff capacity</label>
+          <label class="check"><input type="checkbox" name="What gets in the way" value="Time to write proposals"> Time to write proposals</label>
+          <label class="check"><input type="checkbox" name="What gets in the way" value="Teaming partners"> Teaming partners</label>
+          <label class="check"><input type="checkbox" name="What gets in the way" value="Pricing"> Pricing</label>
         </div>
-        <p class="sublegend" id="own-l">Who owns or manages the land</p>
-        <div class="checks" role="group" aria-labelledby="own-l">
-          <label class="check"><input type="checkbox" name="Land ownership" value="Federal"> Federal</label>
-          <label class="check"><input type="checkbox" name="Land ownership" value="Tribal"> Tribal</label>
-          <label class="check"><input type="checkbox" name="Land ownership" value="State"> State</label>
-          <label class="check"><input type="checkbox" name="Land ownership" value="Town or city"> Town or city</label>
-          <label class="check"><input type="checkbox" name="Land ownership" value="Private"> Private</label>
-          <label class="check"><input type="checkbox" name="Land ownership" value="Not sure"> Not sure</label>
-        </div>
+        <label>Opportunities in view<span class="hint">Solicitations, forecasts or recompetes you're tracking, with due dates if known. Public information only.</span><textarea name="Opportunities in view" rows="4" maxlength="1500"></textarea></label>
       </fieldset>
       <p class="form-error" role="alert" hidden></p>
       <div class="step-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn btn-primary" type="button" data-next>Next: map needs</button></div>
@@ -219,9 +248,11 @@
     <!-- 3. Map needs -->
     <section class="step" data-title="Map needs" aria-labelledby="s3-h" hidden>
       <h2 id="s3-h" tabindex="-1">Map needs</h2>
+      <p class="form-note">Maps for your bids and for the work after award.</p>
       <fieldset>
-        <legend>Maps the work needs</legend>
+        <legend>Maps you need</legend>
         <div class="checks">
+          <label class="check"><input type="checkbox" name="Maps needed" value="Opportunity and spending maps: where agencies award work like yours"> Opportunity and spending maps: where agencies award work like yours</label>
           <label class="check"><input type="checkbox" name="Maps needed" value="Base and reference maps: boundaries, roads, ownership"> Base and reference maps: boundaries, roads, ownership</label>
           <label class="check"><input type="checkbox" name="Maps needed" value="Land cover and vegetation"> Land cover and vegetation</label>
           <label class="check"><input type="checkbox" name="Maps needed" value="Habitat and species distribution"> Habitat and species distribution</label>
@@ -241,11 +272,11 @@
       <fieldset>
         <legend>Products and formats</legend>
         <div class="checks">
+          <label class="check"><input type="checkbox" name="Map products" value="Figures for proposals and reports"> Figures for proposals and reports</label>
           <label class="check"><input type="checkbox" name="Map products" value="Print or PDF map sets"> Print or PDF map sets</label>
           <label class="check"><input type="checkbox" name="Map products" value="Interactive web map or dashboard"> Interactive web map or dashboard</label>
           <label class="check"><input type="checkbox" name="Map products" value="GIS layers: shapefile, geodatabase, GeoPackage"> GIS layers: shapefile, geodatabase, GeoPackage</label>
           <label class="check"><input type="checkbox" name="Map products" value="Rasters and imagery: GeoTIFF, COG"> Rasters and imagery: GeoTIFF, COG</label>
-          <label class="check"><input type="checkbox" name="Map products" value="Figures for reports"> Figures for reports</label>
           <label class="check"><input type="checkbox" name="Map products" value="Mobile field maps"> Mobile field maps</label>
           <label class="check"><input type="checkbox" name="Map products" value="3D viewer"> 3D viewer</label>
         </div>
@@ -298,10 +329,10 @@
         </div>
         <p class="sublegend" id="users-l">Who uses the maps</p>
         <div class="checks" role="group" aria-labelledby="users-l">
-          <label class="check"><input type="checkbox" name="Map users" value="Agency staff"> Agency staff</label>
-          <label class="check"><input type="checkbox" name="Map users" value="Field crews"> Field crews</label>
-          <label class="check"><input type="checkbox" name="Map users" value="Decision makers"> Decision makers</label>
+          <label class="check"><input type="checkbox" name="Map users" value="Your capture and proposal team"> Your capture and proposal team</label>
           <label class="check"><input type="checkbox" name="Map users" value="Proposal evaluators"> Proposal evaluators</label>
+          <label class="check"><input type="checkbox" name="Map users" value="Agency clients"> Agency clients</label>
+          <label class="check"><input type="checkbox" name="Map users" value="Field crews"> Field crews</label>
           <label class="check"><input type="checkbox" name="Map users" value="The public"> The public</label>
         </div>
         <label>Anything else about the maps<textarea name="Map notes" rows="3" maxlength="1500"></textarea></label>
@@ -313,9 +344,33 @@
     <!-- 4. Data needs -->
     <section class="step" data-title="Data needs" aria-labelledby="s4-h" hidden>
       <h2 id="s4-h" tabindex="-1">Data needs</h2>
+      <p class="form-note">Data to find and win work, and data for the work itself.</p>
+      <fieldset>
+        <legend>Market and contract data</legend>
+        <div class="checks">
+          <label class="check"><input type="checkbox" name="Market data" value="Open opportunities that match your NAICS and capabilities"> Open opportunities that match your NAICS and capabilities</label>
+          <label class="check"><input type="checkbox" name="Market data" value="Agency forecasts and upcoming solicitations"> Agency forecasts and upcoming solicitations</label>
+          <label class="check"><input type="checkbox" name="Market data" value="Award history and agency spending"> Award history and agency spending</label>
+          <label class="check"><input type="checkbox" name="Market data" value="Incumbents and recompete dates"> Incumbents and recompete dates</label>
+          <label class="check"><input type="checkbox" name="Market data" value="Competitors and possible teaming partners"> Competitors and possible teaming partners</label>
+          <label class="check"><input type="checkbox" name="Market data" value="Grants and cooperative agreements"> Grants and cooperative agreements</label>
+        </div>
+        <div class="row2">
+          <label>How often you need it
+            <select name="Market data updates">
+              <option value="">Choose one</option>
+              <option>Once</option>
+              <option>Monthly</option>
+              <option>Weekly</option>
+              <option>As soon as opportunities post</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
       <fieldset>
         <legend>What you already have</legend>
         <div class="checks">
+          <label class="check"><input type="checkbox" name="Data on hand" value="Past proposals and past performance records"> Past proposals and past performance records</label>
           <label class="check"><input type="checkbox" name="Data on hand" value="GIS layers"> GIS layers</label>
           <label class="check"><input type="checkbox" name="Data on hand" value="Imagery or lidar"> Imagery or lidar</label>
           <label class="check"><input type="checkbox" name="Data on hand" value="Field survey records"> Field survey records</label>
@@ -326,7 +381,7 @@
         <label>About that data<input name="Data on hand, details" maxlength="300" placeholder="Formats, years, who holds it"></label>
       </fieldset>
       <fieldset>
-        <legend>Data to collect or acquire</legend>
+        <legend>Field and geospatial data to collect or acquire</legend>
         <div class="checks">
           <label class="check"><input type="checkbox" name="Data to collect" value="High-resolution satellite imagery or tasking"> High-resolution satellite imagery or tasking</label>
           <label class="check"><input type="checkbox" name="Data to collect" value="Satellite time series: Landsat, Sentinel"> Satellite time series: Landsat, Sentinel</label>
@@ -359,30 +414,27 @@
         </div>
       </fieldset>
       <fieldset>
-        <legend>Rights, security and handling</legend>
+        <legend>Ownership, security and handling</legend>
         <div class="row2">
-          <label>About how much data
-            <select name="Data volume">
-              <option value="">Choose one</option>
-              <option>Under 1 GB</option>
-              <option>1 to 100 GB</option>
-              <option>100 GB to 1 TB</option>
-              <option>More than 1 TB</option>
-              <option>Not sure</option>
-            </select>
-          </label>
-          <label>Who owns the data and products
+          <label>Who owns the data and products you deliver
             <select name="Data ownership">
               <option value="">Choose one</option>
               <option>The government</option>
               <option>The prime contractor</option>
               <option>Shared</option>
-              <option>Still to be negotiated</option>
+              <option>Depends on the contract</option>
+              <option>Not sure</option>
+            </select>
+          </label>
+          <label>Does your work touch cultural sites, Tribal lands, sensitive species locations or landowner information?
+            <select name="Sensitive locations">
+              <option value="">Choose one</option>
+              <option>Yes</option>
+              <option>No</option>
               <option>Not sure</option>
             </select>
           </label>
         </div>
-        <label>Data rights clause, if known<input name="Data rights clause" maxlength="160" placeholder="For example, FAR 52.227-14"></label>
         <p class="sublegend" id="hand-l">Security and handling requirements</p>
         <div class="checks" role="group" aria-labelledby="hand-l">
           <label class="check"><input type="checkbox" name="Handling requirements" value="Controlled Unclassified Information (CUI)"> Controlled Unclassified Information (CUI)</label>
@@ -393,25 +445,6 @@
           <label class="check"><input type="checkbox" name="Handling requirements" value="Section 508 accessibility"> Section 508 accessibility</label>
           <label class="check"><input type="checkbox" name="Handling requirements" value="None that we know of"> None that we know of</label>
         </div>
-        <div class="row2">
-          <label>Does the work touch cultural sites, Tribal lands, sensitive species locations or landowner information?
-            <select name="Sensitive locations">
-              <option value="">Choose one</option>
-              <option>Yes</option>
-              <option>No</option>
-              <option>Not sure</option>
-            </select>
-          </label>
-          <label>If Tribal lands or cultural resources are involved, has the agency begun consultation with the Tribes?
-            <select name="Tribal consultation">
-              <option value="">Choose one</option>
-              <option>Yes</option>
-              <option>Not yet</option>
-              <option>Not sure</option>
-              <option>Doesn't apply</option>
-            </select>
-          </label>
-        </div>
         <p class="data-note">AGIKS keeps cultural sites, sensitive species locations and landowner information out of public products. How they're handled is agreed in writing before any of it changes hands. <a href="/about#data">How AGIKS handles data</a></p>
       </fieldset>
       <p class="form-error" role="alert" hidden></p>
@@ -421,45 +454,71 @@
     <!-- 5. Contract support -->
     <section class="step" data-title="Contract support" aria-labelledby="s5-h" hidden>
       <h2 id="s5-h" tabindex="-1">Contract support</h2>
+      <p class="form-note">Where AGIKS can help you find, win and deliver work.</p>
       <fieldset>
-        <legend>For the proposal</legend>
+        <legend>Finding work</legend>
         <div class="checks">
-          <label class="check"><input type="checkbox" name="Proposal support" value="Technical approach for maps, data or ecology"> Technical approach for maps, data or ecology</label>
-          <label class="check"><input type="checkbox" name="Proposal support" value="Past performance and qualifications"> Past performance and qualifications</label>
-          <label class="check"><input type="checkbox" name="Proposal support" value="Key personnel and resumes"> Key personnel and resumes</label>
-          <label class="check"><input type="checkbox" name="Proposal support" value="Level of effort and pricing for AGIKS's part"> Level of effort and pricing for AGIKS's part</label>
-          <label class="check"><input type="checkbox" name="Proposal support" value="Maps and figures for the proposal"> Maps and figures for the proposal</label>
-          <label class="check"><input type="checkbox" name="Proposal support" value="Review of the SOW or PWS"> Review of the SOW or PWS</label>
+          <label class="check"><input type="checkbox" name="Finding work" value="Bid or no-bid reviews"> Bid or no-bid reviews</label>
+          <label class="check"><input type="checkbox" name="Finding work" value="Capture planning for target opportunities"> Capture planning for target opportunities</label>
+          <label class="check"><input type="checkbox" name="Finding work" value="Teaming partner search"> Teaming partner search</label>
+          <label class="check"><input type="checkbox" name="Finding work" value="Positioning for a contract vehicle"> Positioning for a contract vehicle</label>
+          <label class="check"><input type="checkbox" name="Finding work" value="Capability statement"> Capability statement</label>
+          <label class="check"><input type="checkbox" name="Finding work" value="SAM.gov registration and NAICS review"> SAM.gov registration and NAICS review</label>
         </div>
       </fieldset>
       <fieldset>
-        <legend>During the work</legend>
+        <legend>Bidding</legend>
         <div class="checks">
-          <label class="check"><input type="checkbox" name="Support during the work" value="Field surveys and crews"> Field surveys and crews</label>
-          <label class="check"><input type="checkbox" name="Support during the work" value="GIS analysis and map production"> GIS analysis and map production</label>
-          <label class="check"><input type="checkbox" name="Support during the work" value="Remote sensing"> Remote sensing</label>
-          <label class="check"><input type="checkbox" name="Support during the work" value="Modeling and forecasting"> Modeling and forecasting</label>
-          <label class="check"><input type="checkbox" name="Support during the work" value="Hosted tools and dashboards"> Hosted tools and dashboards</label>
-          <label class="check"><input type="checkbox" name="Support during the work" value="Data management and QA/QC plans"> Data management and QA/QC plans</label>
-          <label class="check"><input type="checkbox" name="Support during the work" value="Reports and deliverables"> Reports and deliverables</label>
-          <label class="check"><input type="checkbox" name="Support during the work" value="Training for staff"> Training for staff</label>
-          <label class="check"><input type="checkbox" name="Support during the work" value="Stakeholder and community meetings"> Stakeholder and community meetings</label>
+          <label class="check"><input type="checkbox" name="Bid support" value="Technical approach for maps, data or ecology"> Technical approach for maps, data or ecology</label>
+          <label class="check"><input type="checkbox" name="Bid support" value="Past performance and qualifications"> Past performance and qualifications</label>
+          <label class="check"><input type="checkbox" name="Bid support" value="Key personnel and resumes"> Key personnel and resumes</label>
+          <label class="check"><input type="checkbox" name="Bid support" value="Maps and figures for proposals"> Maps and figures for proposals</label>
+          <label class="check"><input type="checkbox" name="Bid support" value="Review of the solicitation, SOW or PWS"> Review of the solicitation, SOW or PWS</label>
+          <label class="check"><input type="checkbox" name="Bid support" value="Level of effort and pricing for AGIKS's part"> Level of effort and pricing for AGIKS's part</label>
         </div>
       </fieldset>
       <fieldset>
-        <legend>Environmental compliance</legend>
+        <legend>After award</legend>
         <div class="checks">
-          <label class="check"><input type="checkbox" name="Compliance support" value="NEPA resource reports: vegetation, wildlife, wetlands"> NEPA resource reports: vegetation, wildlife, wetlands</label>
-          <label class="check"><input type="checkbox" name="Compliance support" value="ESA Section 7 biological assessments"> ESA Section 7 biological assessments</label>
-          <label class="check"><input type="checkbox" name="Compliance support" value="Wetlands and waters"> Wetlands and waters</label>
-          <label class="check"><input type="checkbox" name="Compliance support" value="Forest and habitat management plans"> Forest and habitat management plans</label>
-          <label class="check"><input type="checkbox" name="Compliance support" value="Invasive species management plans"> Invasive species management plans</label>
-          <label class="check"><input type="checkbox" name="Compliance support" value="Wildfire risk and fuels planning"> Wildfire risk and fuels planning</label>
+          <label class="check"><input type="checkbox" name="Delivery support" value="Field surveys and crews"> Field surveys and crews</label>
+          <label class="check"><input type="checkbox" name="Delivery support" value="GIS analysis and map production"> GIS analysis and map production</label>
+          <label class="check"><input type="checkbox" name="Delivery support" value="Remote sensing"> Remote sensing</label>
+          <label class="check"><input type="checkbox" name="Delivery support" value="Modeling and forecasting"> Modeling and forecasting</label>
+          <label class="check"><input type="checkbox" name="Delivery support" value="Hosted tools and dashboards"> Hosted tools and dashboards</label>
+          <label class="check"><input type="checkbox" name="Delivery support" value="Data management and QA/QC"> Data management and QA/QC</label>
+          <label class="check"><input type="checkbox" name="Delivery support" value="Reports and deliverables"> Reports and deliverables</label>
+          <label class="check"><input type="checkbox" name="Delivery support" value="NEPA, ESA Section 7 and wetlands work"> NEPA, ESA Section 7 and wetlands work</label>
+          <label class="check"><input type="checkbox" name="Delivery support" value="Forest, habitat and invasive species plans"> Forest, habitat and invasive species plans</label>
+          <label class="check"><input type="checkbox" name="Delivery support" value="Wildfire risk and fuels planning"> Wildfire risk and fuels planning</label>
+          <label class="check"><input type="checkbox" name="Delivery support" value="Training for staff"> Training for staff</label>
         </div>
       </fieldset>
       <fieldset>
-        <legend>What you'd need from a subcontractor</legend>
-        <div class="checks">
+        <legend>Working with AGIKS</legend>
+        <p class="sublegend" id="fit-l">How AGIKS would fit</p>
+        <div class="checks" role="group" aria-labelledby="fit-l">
+          <label class="check"><input type="checkbox" name="How AGIKS would fit" value="Teaming partner on bids"> Teaming partner on bids</label>
+          <label class="check"><input type="checkbox" name="How AGIKS would fit" value="Subcontractor after award"> Subcontractor after award</label>
+          <label class="check"><input type="checkbox" name="How AGIKS would fit" value="Technical advisor or reviewer"> Technical advisor or reviewer</label>
+          <label class="check"><input type="checkbox" name="How AGIKS would fit" value="Ongoing support across several bids"> Ongoing support across several bids</label>
+          <label class="check"><input type="checkbox" name="How AGIKS would fit" value="Deliverables only: maps, data, models"> Deliverables only: maps, data, models</label>
+          <label class="check"><input type="checkbox" name="How AGIKS would fit" value="Not sure yet"> Not sure yet</label>
+        </div>
+        <div class="row2">
+          <label>When you need help
+            <select name="When help is needed">
+              <option value="">Choose one</option>
+              <option>Now, for a live bid</option>
+              <option>Within 3 months</option>
+              <option>Within 6 months</option>
+              <option>Ongoing</option>
+              <option>Not sure</option>
+            </select>
+          </label>
+          <label>Next bid due<input name="Next bid due" type="date"></label>
+        </div>
+        <p class="sublegend" id="req-l">What you'd need from AGIKS as a subcontractor</p>
+        <div class="checks" role="group" aria-labelledby="req-l">
           <label class="check"><input type="checkbox" name="Requirements for AGIKS" value="SAM.gov registration"> SAM.gov registration</label>
           <label class="check"><input type="checkbox" name="Requirements for AGIKS" value="Insurance minimums"> Insurance minimums</label>
           <label class="check"><input type="checkbox" name="Requirements for AGIKS" value="Professional certifications"> Professional certifications</label>
@@ -470,14 +529,14 @@
         </div>
         <div class="row2">
           <label>Details<input name="Requirement details" maxlength="300" placeholder="Insurance amounts, named certifications"></label>
-          <label>Reporting
-            <select name="Reporting">
+          <label>Budget for AGIKS support
+            <select name="Budget for AGIKS support">
               <option value="">Choose one</option>
-              <option>Weekly</option>
-              <option>Every two weeks</option>
-              <option>Monthly</option>
-              <option>Quarterly</option>
-              <option>At milestones</option>
+              <option>Under $10,000</option>
+              <option>$10,000 to $50,000</option>
+              <option>$50,000 to $150,000</option>
+              <option>Over $150,000</option>
+              <option>Depends on the bid</option>
               <option>Not set yet</option>
             </select>
           </label>
@@ -494,7 +553,7 @@
       <fieldset>
         <legend>Last questions</legend>
         <label>What's the one thing you most need from AGIKS?<textarea name="Top need" rows="3" maxlength="1500"></textarea></label>
-        <label>Public links<span class="hint">The solicitation, SOW or related work.</span><textarea name="Links" rows="2" maxlength="1500"></textarea></label>
+        <label>Public links<span class="hint">Your capability statement, SAM.gov profile, or solicitations you're tracking.</span><textarea name="Links" rows="2" maxlength="1500"></textarea></label>
         <label>Anything else<textarea name="Anything else" rows="3" maxlength="2000"></textarea></label>
         <div class="row2">
           <label>Best way to follow up

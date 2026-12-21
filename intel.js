@@ -14,7 +14,6 @@
   var MIN_WAIT = 3500;    /* the forms service quietly drops anything sent within 3 seconds of opening */
   var MAX_VALUE = 4800;   /* it keeps 5,000 characters per answer */
   var MAX_BODY = 30000;   /* and 32 KB per message */
-  var TOP = ['Name', 'Organization', 'Email', 'Phone', 'Role'];
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   var form = document.getElementById('intel');
@@ -64,18 +63,11 @@
     });
   }
 
-  /* Grouped the way the email reads: contact first, then one block per section. */
+  /* One group per step, the way the email reads: contact details, then a block per section. */
   function sections() {
-    var out = [];
-    steps.forEach(function (step, i) {
-      var list = answered(step);
-      if (i === 0) {
-        out.push({ title: 'Contact', step: 0, list: list.filter(function (f) { return TOP.indexOf(f[0]) > -1; }) });
-        list = list.filter(function (f) { return TOP.indexOf(f[0]) < 0; });
-      }
-      out.push({ title: step.getAttribute('data-title'), step: i, list: list });
+    return steps.map(function (step, i) {
+      return { title: step.getAttribute('data-title'), step: i, list: answered(step) };
     });
-    return out;
   }
 
   function entry(q, a) {
@@ -105,8 +97,9 @@
     return out;
   }
 
-  /* What the forms service gets: the contact fields it checks, then one field per section,
-     headed in capitals so sections stand out from questions in a plain-text email. */
+  /* What the forms service gets: the contact fields one by one (it checks Name, Organization
+     and Email), then one field per section, headed in capitals so sections stand out from
+     questions in a plain-text email. */
   function payloadFields() {
     var secs = sections(), fields = [['Form', FORM + ' (agiks.org/intel)']];
     secs[0].list.forEach(function (f) { fields.push([f[0], f[1]]); });
@@ -356,6 +349,9 @@
 
   function changed(e) {
     if (e.target && e.target.name) fixed(e.target);
+    /* Once the step is complete, its error message goes away without another click. */
+    var err = steps[current].querySelector('.form-error');
+    if (!err.hidden && !problem(steps[current])) showError(steps[current], '');
     save();
     if (isReview()) { clearTimeout(reviewTimer); reviewTimer = setTimeout(showReview, 250); }
   }
