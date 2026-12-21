@@ -1,8 +1,14 @@
 # AGIKS forms service
 
-The needs assessment and consulting inquiry on agiks.org/contact post to this Cloudflare
-Worker, which emails each one to ryan@agiks.org through Cloudflare Email Routing. Nothing is
-stored. The visitor's email goes in Reply-To, so hitting reply answers them.
+The needs assessment and consulting inquiry on agiks.org/contact, and the Intelligence Support
+needs assessment on agiks.org/intel, post to this Cloudflare Worker, which emails each one to
+ryan@agiks.org through Cloudflare Email Routing. Nothing is stored. The visitor's email goes in
+Reply-To, so hitting reply answers them.
+
+The `intel` kind was added after the Worker first went live. Until the running Worker has this
+version of `forms.js`, it turns `intel` away without sending, and agiks.org/intel resends the
+assessment as a consulting inquiry: it still arrives, under "Consulting inquiry: <company>".
+Redeploy (step 1 below, Edit code) to get "Intelligence Support needs assessment: <company>".
 
 Until the Worker is running at `https://forms.agiks.org/`, the forms fall back to opening the
 visitor's own email app with their answers filled in.

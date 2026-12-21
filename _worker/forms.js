@@ -1,11 +1,17 @@
 /* AGIKS forms service.
-   Takes the needs assessment and consulting inquiry from agiks.org/contact and emails
-   them to Ryan through Cloudflare Email Routing. Nothing is stored. The visitor's email
-   goes in Reply-To, so a reply goes straight back to them.
+   Takes the needs assessment and consulting inquiry from agiks.org/contact, and the
+   Intelligence Support needs assessment from agiks.org/intel, and emails them to Ryan
+   through Cloudflare Email Routing. Nothing is stored. The visitor's email goes in
+   Reply-To, so a reply goes straight back to them.
    Setup and testing: see README.md beside this file. */
 
 const ALLOWED_ORIGINS = ["https://agiks.org", "https://www.agiks.org"];
-const KINDS = { needs: "Needs assessment", consulting: "Consulting inquiry" };
+const KINDS = {
+  needs: "Needs assessment",
+  consulting: "Consulting inquiry",
+  intel: "Intelligence Support needs assessment",
+};
+const PAGES = { needs: "agiks.org/contact", consulting: "agiks.org/contact", intel: "agiks.org/intel" };
 const MAX_BODY = 32 * 1024;
 const MAX_FIELDS = 40;
 const MAX_VALUE = 5000;
@@ -69,7 +75,7 @@ export default {
       .map(([q, a]) => (a.includes("\n") || a.length > 90 ? `\n${q}:\n${a}\n` : `${q}: ${a}`))
       .join("\n")
       .replace(/\n{3,}/g, "\n\n")
-      .trim() + `\n\nSent from the ${kind.toLowerCase()} form at agiks.org/contact. Reply to this email to answer ${name}.\n`;
+      .trim() + `\n\nSent from the ${kind.toLowerCase()} form at ${PAGES[body.kind]}. Reply to this email to answer ${name}.\n`;
 
     try {
       /* TO is the verified Email Routing destination that ryan@agiks.org forwards to. If the
