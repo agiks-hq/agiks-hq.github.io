@@ -3,153 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AGIKS: maps, 3D models and field tools</title>
-<meta name="description" content="Easy tools, powerful impact: maps, 3D models and field tools that read land from above and from the ground. Free tools for communities; projects and plans for organizations.">
+<title>AGIKS: land data and tools for conservation, education and community</title>
+<meta name="description" content="Land data and tools for conservation and biodiversity, education, and community support in Rhode Island and southeastern Massachusetts. Free for nonprofits and communities; consulting for organizations.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agiks.org/">
 <meta property="og:title" content="AGIKS">
-<meta property="og:description" content="Easy tools, powerful impact: maps, 3D models and field tools that read land from above and from the ground. Free tools for communities; projects and plans for organizations.">
+<meta property="og:description" content="Land data and tools for conservation and biodiversity, education, and community support in Rhode Island and southeastern Massachusetts. Free for nonprofits and communities; consulting for organizations.">
 <meta property="og:image" content="https://agiks.org/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0F1E35">
 <link rel="canonical" href="https://agiks.org/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/alegreya.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
+<noscript><style>.island canvas{display:none}.island-poster{display:block}.island .hint{display:none}</style></noscript>
 <script src="/site.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "AGIKS", "alternateName": "Advanced Geospatial Initiative for Kincentric Stewardship", "slogan": "spirit of the land", "url": "https://agiks.org/", "logo": "https://agiks.org/icon-192.png", "areaServed": ["Rhode Island", "Massachusetts"]}</script>
+<script src="/landscan.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "AGIKS", "alternateName": "Advanced Geospatial Initiative for Kincentric Stewardship", "slogan": "spirit of the land", "url": "https://agiks.org/", "logo": "https://agiks.org/icon-192.png", "email": "ryan@agiks.org", "areaServed": ["Rhode Island", "Massachusetts"]}</script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-nav navy">
+<header class="site-nav">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/icon-192.png" width="36" height="36" alt="">AGIKS</a>
+    <a class="brand" href="/"><img class="brand-mark" src="/brand-mark.webp" width="74" height="104" alt=""><img class="brand-word" src="/brand-wordmark.webp" width="154" height="52" alt="AGIKS"></a>
     <nav aria-label="Main">
       <ul>
         <li><a href="/tools">Free tools</a></li>
-        <li><a href="/services">Services</a></li>
-        <li><a href="/plans">Plans &amp; access</a></li>
+        <li><a href="/nonprofits">Nonprofits</a></li>
+        <li><a href="/consulting">Consulting</a></li>
         <li><a href="/about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a href="/plans#sign-in">Sign in</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li class="nav-signin"><a href="/signin">Sign in</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
 <main id="main">
-<section class="hero navy" aria-labelledby="mark">
-  <div class="wrap hero-inner">
-    <div>
-      <h1 class="mark" id="mark">AGIKS</h1>
-      <p class="expansion">Advanced Geospatial Initiative for Kincentric Stewardship</p>
-      <p class="lede">Easy tools, powerful impact: maps, 3D models and field tools that read land from above and from the ground.</p>
-      <p class="actions">
-        <a class="btn btn-primary" href="/tools">Browse free tools</a>
-        <a class="btn btn-secondary" href="/services">Work with AGIKS</a>
-      </p>
+<section class="hero" aria-labelledby="mark">
+  <figure class="island" id="island" data-src="/lidar-cuttyhunk.png" data-cell="4" data-az="3.1" data-pitch="0.66" data-az-narrow="3.1" data-pitch-narrow="0.8">
+    <div class="island-view">
+      <canvas tabindex="0" role="img" aria-roledescription="3D view" aria-label="Cuttyhunk Island in Buzzards Bay in 3D, colored by land cover. Use the left and right arrow keys to turn it, up and down to tilt it."></canvas>
+      <img class="island-poster" src="/hero-cuttyhunk.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Cuttyhunk Island in Buzzards Bay in 3D, colored by land cover">
     </div>
-    <img class="emblem" src="/agiks-emblem.webp" width="800" height="800" alt="AGIKS emblem: a brook trout leaping through waves and cattails inside a patterned ring">
-  </div>
-  <div class="transect" aria-hidden="true"><canvas id="transect"></canvas></div>
-</section>
-
-<section class="section wrap" aria-label="What AGIKS does">
-  <p class="lead">AGIKS pairs lidar (laser scans flown from aircraft), aerial photos back to 1939, satellite imagery and field surveys to show how land has changed and what it supports: forest structure, water, wildlife habitat, fire risk and farmland. It works across Rhode Island and southeastern Massachusetts.</p>
-</section>
-
-<section class="section wrap" aria-labelledby="ways-h">
-  <h2 id="ways-h">Two ways to work with AGIKS</h2>
-  <div class="tracks">
-    <div class="track">
-      <h3>Free for communities</h3>
-      <p class="price">Public tools need no sign-in. Partner access is free.</p>
-      <p>For residents, nonprofits, land trusts, watershed groups, farmers, educators and Tribal partners.</p>
-      <ul>
-        <li>Public maps, 3D models and data tools, open to anyone</li>
-        <li>Protected tools for partner projects, under a data agreement</li>
+    <figcaption class="island-cap">
+      <div class="cap-head">
+        <svg class="north" viewBox="0 0 28 28" role="img" aria-label="North arrow"><path d="M14 2.5 20 22l-6-4.2L8 22Z" fill="currentColor"/><path d="M14 2.5 8 22l6-4.2Z" fill="#0F1E35" opacity=".45"/></svg>
+        <p><strong>Cuttyhunk Island, Buzzards Bay</strong>, in 3D. <span class="hint">Drag to turn it.</span></p>
+      </div>
+      <ul class="legend" aria-label="Land cover colors">
+        <li><i style="--c:#5AA396"></i>Trees</li>
+        <li><i style="--c:#9CB07C"></i>Shrub</li>
+        <li><i style="--c:#CDBB78"></i>Grass and heath</li>
+        <li><i style="--c:#8FC2B4"></i>Marsh and wetland</li>
+        <li><i style="--c:#E2B264"></i>Beach and dune</li>
+        <li><i style="--c:#F3E9D6"></i>Buildings and roads</li>
+        <li><i style="--c:#3F7CB4"></i>Water</li>
       </ul>
-      <p class="actions"><a class="btn btn-ink" href="/tools">Browse free tools</a> <a href="/plans#partner">How partner access works</a></p>
-    </div>
-    <div class="track paid">
-      <h3>Services and plans for organizations</h3>
-      <p class="price">Quoted per project, or an annual plan.</p>
-      <p>For agencies, towns, fire districts, firms, consultants and landowners.</p>
-      <ul>
-        <li>Custom maps, 3D site models and analysis</li>
-        <li>Private tools hosted for your team and kept current</li>
-        <li>Subscriptions to AGIKS tools and data layers</li>
-      </ul>
-      <p class="actions"><a class="btn btn-ink" href="/services">See services</a> <a href="/plans">Compare plans</a></p>
-    </div>
+      <a href="https://agiks.org/Cuttyhunk/" target="_blank" rel="noopener">Open the full model<span class="vh"> (opens in a new tab)</span></a>
+    </figcaption>
+  </figure>
+  <div class="hero-copy wrap">
+    <h1 class="mark" id="mark">AGIKS</h1>
+    <p class="expansion">Advanced Geospatial Initiative for Kincentric Stewardship</p>
+    <p class="lede">Land data and tools for conservation and biodiversity, education, and community support.</p>
+    <p class="actions">
+      <a class="btn btn-primary" href="/tools">Browse free tools</a>
+      <a class="btn btn-secondary" href="/contact">Work with AGIKS</a>
+    </p>
   </div>
-  <p class="aside-line">Already have access to a protected tool? <a href="/plans#sign-in">Here's how to sign in</a>.</p>
-</section>
-
-<section class="section wrap" aria-labelledby="free-h">
-  <h2 id="free-h">Free tools</h2>
-  <p class="intro-text">Open to anyone, with no account, software or GIS skills needed.</p>
-  <div class="cards">
-<article class="tool">
-  <a class="shot" href="https://dem.ri.gov/environmental-protection-bureau/air-resources/climatology/data-and-maps" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/tool-climate.webp" alt="Station map of Rhode Island&#x27;s NOAA weather stations" width="800" height="500" loading="lazy" decoding="async"></a>
-  <p class="status status-live">Live</p>
-  <h3>Rhode Island Climate Data</h3>
-  <p class="desc">Monthly temperature, precipitation, snowfall and degree days for every active NOAA station in Rhode Island, with state and county maps back to 1895.</p>
-  <p class="links"><a class="open" href="https://dem.ri.gov/environmental-protection-bureau/air-resources/climatology/data-and-maps" target="_blank" rel="noopener">Open data and maps<span class="vh"> Rhode Island Climate Data (opens in a new tab)</span></a>
-  </p>
-</article>
-<article class="tool">
-  <a class="shot" href="https://ryanpocasset.github.io/DutchPatience3D/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/tool-dutchpatience.webp" alt="3D lidar model of Dutch Island with its tallest trees labeled" width="800" height="500" loading="lazy" decoding="async"></a>
-  <p class="status status-live">Live</p>
-  <h3>Dutch &amp; Patience Islands in 3D (AGIKS-psi)</h3>
-  <p class="desc">Every tree 5 meters (16 feet) and taller on two Narragansett Bay islands, in a 3D model built from lidar and aerial photos.</p>
-  <p class="links"><a class="open" href="https://ryanpocasset.github.io/DutchPatience3D/" target="_blank" rel="noopener">Open<span class="vh"> Dutch &amp; Patience Islands in 3D (AGIKS-psi) (opens in a new tab)</span></a>
-  </p>
-</article>
-<article class="tool">
-  <a class="shot" href="https://ryanpocasset.github.io/RIFarmToInstitution/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/tool-farm2inst.webp" alt="Front page of the RI Farm-to-Institution Navigator" width="800" height="500" loading="lazy" decoding="async"></a>
-  <p class="status status-live">Live</p>
-  <h3>RI Farm-to-Institution Navigator</h3>
-  <p class="desc">Which schools, colleges, hospitals and food banks buy from Rhode Island farms, what each will ask of you, and whether a case price pays.</p>
-  <p class="links"><a class="open" href="https://ryanpocasset.github.io/RIFarmToInstitution/" target="_blank" rel="noopener">Open<span class="vh"> RI Farm-to-Institution Navigator (opens in a new tab)</span></a>
-  </p>
-</article>
-  </div>
-  <p class="see-all"><a href="/tools">See all free tools</a></p>
 </section>
 </main>
-
-<aside class="contact navy" id="contact" aria-labelledby="contact-h">
-  <div class="wrap">
-    <h2 id="contact-h">Work with AGIKS</h2>
-    <p>Ask about a project, a plan or partner access, or get help with a free tool. Include your name, your organization and a few lines about what you need.</p>
-    <p class="actions"><a class="btn btn-primary" href="#contact" data-mail="AGIKS inquiry" data-body="inquiry" data-show>Email us</a></p>
-    <p class="addr" id="addr"><noscript>ryan at agiks dot org</noscript></p>
-  </div>
-</aside>
-
-<footer class="site-foot">
-  <div class="wrap foot-grid">
-    <div class="foot-brand">
-      <img src="/icon-192.png" width="52" height="52" alt="">
-      <div>
-        <p class="name">AGIKS</p>
-        <p class="tag">spirit of the land</p>
-      </div>
-    </div>
-    <div>
-      <p class="foot-small">Free tools are free to use. All rights reserved. Cite as AGIKS.</p>
-      <p class="foot-small">Public tools never include cultural sites, sensitive species locations or landowner information. <a href="/about#data">How AGIKS handles data</a></p>
-    </div>
-    <ul class="foot-nav">
-      <li><a href="/tools">Free tools</a></li>
-      <li><a href="/services">Services</a></li>
-      <li><a href="/plans">Plans &amp; access</a></li>
-      <li><a href="/about">About</a></li>
-      <li><a href="/plans#sign-in">Sign in</a></li>
-    </ul>
-  </div>
-</footer>
 </body>
 </html>

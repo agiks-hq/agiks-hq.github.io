@@ -4,90 +4,96 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About | AGIKS</title>
-<meta name="description" content="What AGIKS is, how its free and paid work fit together, and how it handles sensitive data.">
+<meta name="description" content="How AGIKS started: maps made for the people who care for land, a nonprofit program with the Pocasset Pokanoket Land Trust, and consulting.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agiks.org/about">
 <meta property="og:title" content="About | AGIKS">
-<meta property="og:description" content="What AGIKS is, how its free and paid work fit together, and how it handles sensitive data.">
+<meta property="og:description" content="How AGIKS started: maps made for the people who care for land, a nonprofit program with the Pocasset Pokanoket Land Trust, and consulting.">
 <meta property="og:image" content="https://agiks.org/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0F1E35">
 <link rel="canonical" href="https://agiks.org/about">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/alegreya.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <script src="/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-nav navy">
+<header class="site-nav">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/icon-192.png" width="36" height="36" alt="">AGIKS</a>
+    <a class="brand" href="/"><img class="brand-mark" src="/brand-mark.webp" width="74" height="104" alt=""><img class="brand-word" src="/brand-wordmark.webp" width="154" height="52" alt="AGIKS"></a>
     <nav aria-label="Main">
       <ul>
         <li><a href="/tools">Free tools</a></li>
-        <li><a href="/services">Services</a></li>
-        <li><a href="/plans">Plans &amp; access</a></li>
+        <li><a href="/nonprofits">Nonprofits</a></li>
+        <li><a href="/consulting">Consulting</a></li>
         <li><a href="/about" aria-current="page">About</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a href="/plans#sign-in">Sign in</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li class="nav-signin"><a href="/signin">Sign in</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
 <main id="main">
-<header class="page-head navy">
+<header class="page-head">
   <div class="wrap">
     <h1>About AGIKS</h1>
-    <p>Maps, models and field tools that read land from above and from the ground.</p>
+    <p>AGIKS grew out of maps made for the people who care for land.</p>
   </div>
+  <div class="transect" aria-hidden="true"><canvas id="transect"></canvas></div>
 </header>
 
-<section class="section wrap prose" aria-label="What AGIKS does">
-  <p class="lead">AGIKS pairs lidar (laser scans flown from aircraft), aerial photos back to 1939, satellite imagery and field surveys to show how land has changed and what it supports: forest structure, water, wildlife habitat, fire risk and farmland. It works across Rhode Island and southeastern Massachusetts.</p>
-  <p>Every tool opens in a web browser, with no software to install and no GIS training needed. AGIKS maps help land trusts plan invasive treatments, fire districts see their wildfire exposure, foresters track how forests grow back and farmers find buyers. RIDEM's State Climate Office publishes Rhode Island's climate data through tools AGIKS built.</p>
-  <p>AGIKS is led by ecologist Ryan Healey.</p>
+<section class="section wrap story" aria-labelledby="story-h">
+  <div class="story-text prose">
+    <h2 id="story-h">How it started</h2>
+    <p class="lead">I grew up across Rhode Island, in its woods and swamps and along its shore. Ecology took me a long way from here: field seasons in the forests and grasslands of the West, research overseas, and years of teaching at the university.</p>
+    <p>Back home in Rhode Island, I started making maps for the people I work with: a pond for the neighbors who test its water, a farm and where its water goes, an island you can only reach by boat. They kept asking for more, and the maps turned into tools. That's how AGIKS started.</p>
+    <p>Today AGIKS has two sides. The <a href="/nonprofits">nonprofit program</a>, in partnership with the Pocasset Pokanoket Land Trust, builds free tools and works alongside Tribal, nonprofit and community partners. <a href="/consulting">Consulting</a> brings the same tools, and the same habit of teaching along the way, to agencies, towns, firms and landowners.</p>
+    <p>Pearl, my dog, is AGIKS's longest-serving crew member. She's a mutt with strong opinions about long days at the computer.</p>
+    <p class="signed">Ryan Healey</p>
 
-  <h2>Free and paid work</h2>
-  <p>AGIKS works two ways. <a href="/tools">Public tools</a> are free for anyone, and protected tools are free for Tribal, nonprofit and community partners. Agencies, towns, firms and landowners hire AGIKS for <a href="/services">projects</a> or <a href="/plans">subscribe</a> to tools hosted for them.</p>
+    <h2>What the name means</h2>
+    <p>AGIKS means spirit of the land. The letters stand for Advanced Geospatial Initiative for Kincentric Stewardship: caring for land as kin.</p>
 
-  <h2 id="data">Sensitive data</h2>
-  <p>Public tools never include cultural sites, sensitive species locations or landowner information. That detail stays with AGIKS and the partner who shared it, behind personal sign-ins. Partners and Tribal governance decide what is shared, following the <a href="https://www.gida-global.org/careprinciples">CARE Principles for Indigenous Data Governance</a>.</p>
-
-  <p class="fine">AGIKS means spirit of the land. The letters stand for Advanced Geospatial Initiative for Kincentric Stewardship.</p>
+    <h2 id="data">Sensitive data</h2>
+    <p>Public tools never include cultural sites, sensitive species locations or landowner information. That detail stays with AGIKS and the partner who shared it, behind personal sign-ins. Partners and Tribal governance decide what is shared, following the <a href="https://www.gida-global.org/careprinciples" target="_blank" rel="noopener">CARE Principles for Indigenous Data Governance<span class="vh"> (opens in a new tab)</span></a>.</p>
+  </div>
+  <img class="story-lockup" src="/brand-stacked.webp" width="308" height="480" loading="lazy" decoding="async" alt="AGIKS, Advanced Geospatial Initiative for Kincentric Stewardship">
 </section>
 </main>
 
-<aside class="contact navy" id="contact" aria-labelledby="contact-h">
+<aside class="contact" id="contact" aria-labelledby="contact-h">
   <div class="wrap">
-    <h2 id="contact-h">Work with AGIKS</h2>
-    <p>Ask about a project, a plan or partner access, or get help with a free tool. Include your name, your organization and a few lines about what you need.</p>
-    <p class="actions"><a class="btn btn-primary" href="#contact" data-mail="AGIKS inquiry" data-body="inquiry" data-show>Email us</a></p>
-    <p class="addr" id="addr"><noscript>ryan at agiks dot org</noscript></p>
+    <img class="contact-mark" src="/brand-mark-lg.webp" width="215" height="300" loading="lazy" decoding="async" alt="">
+    <div>
+      <h2 id="contact-h">Work with AGIKS</h2>
+      <p>Tell us what you're working on. Nonprofit, Tribal and community groups start with a short needs assessment. Agencies, businesses and landowners send a consulting inquiry.</p>
+      <p class="actions"><a class="btn btn-primary" href="/contact#needs">Start a needs assessment</a> <a class="btn btn-secondary" href="/contact#consulting">Ask about consulting</a></p>
+      <p class="addr">Or email Ryan directly at <a href="/contact" data-mail="AGIKS inquiry" data-show>ryan at agiks dot org</a></p>
+    </div>
   </div>
 </aside>
 
 <footer class="site-foot">
   <div class="wrap foot-grid">
-    <div class="foot-brand">
-      <img src="/icon-192.png" width="52" height="52" alt="">
-      <div>
-        <p class="name">AGIKS</p>
-        <p class="tag">spirit of the land</p>
-      </div>
-    </div>
+    <img class="foot-lockup" src="/brand-lockup.webp" width="640" height="286" loading="lazy" decoding="async" alt="AGIKS, Advanced Geospatial Initiative for Kincentric Stewardship">
     <div>
+      <p class="foot-small">AGIKS means spirit of the land. The nonprofit program is in partnership with the Pocasset Pokanoket Land Trust.</p>
       <p class="foot-small">Free tools are free to use. All rights reserved. Cite as AGIKS.</p>
       <p class="foot-small">Public tools never include cultural sites, sensitive species locations or landowner information. <a href="/about#data">How AGIKS handles data</a></p>
     </div>
     <ul class="foot-nav">
       <li><a href="/tools">Free tools</a></li>
-      <li><a href="/services">Services</a></li>
-      <li><a href="/plans">Plans &amp; access</a></li>
+      <li><a href="/nonprofits">Nonprofits</a></li>
+      <li><a href="/consulting">Consulting</a></li>
       <li><a href="/about">About</a></li>
-      <li><a href="/plans#sign-in">Sign in</a></li>
+      <li><a href="/contact">Contact</a></li>
+      <li><a href="/signin">Sign in</a></li>
     </ul>
   </div>
 </footer>

@@ -4,218 +4,208 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free tools | AGIKS</title>
-<meta name="description" content="Free maps, 3D models and data tools for Rhode Island and southeastern Massachusetts, open to anyone with no sign-in.">
+<meta name="description" content="Free maps, 3D models and data tools for conservation, education and community in Rhode Island and southeastern Massachusetts, open to anyone with no sign-in.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agiks.org/tools">
 <meta property="og:title" content="Free tools | AGIKS">
-<meta property="og:description" content="Free maps, 3D models and data tools for Rhode Island and southeastern Massachusetts, open to anyone with no sign-in.">
-<meta property="og:image" content="https://agiks.org/og-image.jpg">
+<meta property="og:description" content="Free maps, 3D models and data tools for conservation, education and community in Rhode Island and southeastern Massachusetts, open to anyone with no sign-in.">
+<meta property="og:image" content="https://agiks.org/og-tools.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0F1E35">
 <link rel="canonical" href="https://agiks.org/tools">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/alegreya.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <script src="/site.js" defer></script>
+<script src="/tools.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-nav navy">
+<header class="site-nav">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/icon-192.png" width="36" height="36" alt="">AGIKS</a>
+    <a class="brand" href="/"><img class="brand-mark" src="/brand-mark.webp" width="74" height="104" alt=""><img class="brand-word" src="/brand-wordmark.webp" width="154" height="52" alt="AGIKS"></a>
     <nav aria-label="Main">
       <ul>
         <li><a href="/tools" aria-current="page">Free tools</a></li>
-        <li><a href="/services">Services</a></li>
-        <li><a href="/plans">Plans &amp; access</a></li>
+        <li><a href="/nonprofits">Nonprofits</a></li>
+        <li><a href="/consulting">Consulting</a></li>
         <li><a href="/about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a href="/plans#sign-in">Sign in</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li class="nav-signin"><a href="/signin">Sign in</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
 <main id="main">
-<header class="page-head navy">
-  <div class="wrap">
-    <h1>Free tools</h1>
-    <p>Maps, 3D models and data tools for nonprofits, communities and anyone who cares for land, open to all. No account, software or GIS skills needed.</p>
+<header class="band band-tools">
+  <div class="wrap band-grid">
+    <div class="band-copy">
+      <div class="band-title">
+        <img class="band-emblem" src="/agiks-emblem.webp" width="800" height="800" alt="AGIKS free tools emblem: a brook trout leaping through waves and cattails">
+        <h1>Free tools</h1>
+      </div>
+      <p>Maps, 3D models and data tools for anyone who cares for land. Free and open to all, with no account, software or GIS skills needed.</p>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <img src="/tool-quonochontaug.webp" width="800" height="500" alt="">
+      <img src="/tool-dutchpatience.webp" width="800" height="500" alt="">
+      <img src="/tool-oceanhour.webp" width="800" height="500" alt="">
+    </div>
   </div>
 </header>
 
-<section class="section wrap" aria-label="About these tools">
-  <p class="intro-text">Each tool opens in a new tab, and several refresh on their own as new data comes in. Live tools are in regular use. Prototypes are still being tested.</p>
+<div class="light">
+<section class="catalog wrap" aria-labelledby="catalog-h">
+  <h2 class="vh" id="catalog-h">All free tools</h2>
+  <div class="catalog-bar">
+    <div class="chips" role="group" aria-label="Show tools for" hidden>
+      <button type="button" class="chip" data-cat="all" aria-pressed="true">All tools <span class="n">13</span></button>
+      <button type="button" class="chip cat-conservation" data-cat="conservation" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Conservation and biodiversity <span class="n">5</span></button>
+      <button type="button" class="chip cat-education" data-cat="education" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Education <span class="n">3</span></button>
+      <button type="button" class="chip cat-community" data-cat="community" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Community support <span class="n">5</span></button>
+    </div>
+    <p class="count" aria-live="polite">13 tools</p>
+  </div>
+  <ul class="catalog-grid">
+  <li class="tile cat-conservation" data-cat="conservation">
+    <div class="tile-shot"><img src="/tool-quonochontaug.webp" alt="Quonochontaug Pond depth zones over aerial imagery" width="800" height="500" loading="lazy" decoding="async"></div>
+    <p class="tile-meta"><span class="tile-cat"><span class="swatch" aria-hidden="true"></span>Conservation and biodiversity</span> <span class="status status-live">Live</span></p>
+    <h3><a href="https://ryanpocasset.github.io/Quonochontaug/" target="_blank" rel="noopener">Quonochontaug Pond<span class="vh"> (opens in a new tab)</span></a></h3>
+    <p class="tile-desc">Quonochontaug Pond in Westerly and Charlestown: water testing since 2006, surface temperature since 1984, depth, bottom and shoreline, and where the pond's water comes from, with a 3D view.</p>
+    <p class="tile-for">For residents, pond users and researchers</p>
+  </li>
+  <li class="tile cat-conservation" data-cat="conservation">
+    <div class="tile-shot"><img src="/tool-avianflux.webp" alt="Weekly habitat change table from Rhode Island Avian Flux" width="800" height="500" loading="lazy" decoding="async"></div>
+    <p class="tile-meta"><span class="tile-cat"><span class="swatch" aria-hidden="true"></span>Conservation and biodiversity</span> <span class="status status-prototype">Prototype</span></p>
+    <h3><a href="https://ryanpocasset.github.io/RIAvianFlux/" target="_blank" rel="noopener">Rhode Island Avian Flux<span class="vh"> (opens in a new tab)</span></a></h3>
+    <p class="tile-desc">Which birds are using Rhode Island's habitats this week, and how that changed from last week. Search for a species, or pick a group of birds, to map it.</p>
+    <p class="tile-note">Still being tested. Not for regulatory use.</p>
+    <p class="tile-for">For birders, land managers and researchers</p>
+  </li>
+  <li class="tile cat-conservation" data-cat="conservation">
+    <div class="tile-shot"><img src="/tool-dutchpatience.webp" alt="3D model of Dutch Island with its tallest trees labeled" width="800" height="500" loading="lazy" decoding="async"></div>
+    <p class="tile-meta"><span class="tile-cat"><span class="swatch" aria-hidden="true"></span>Conservation and biodiversity</span> <span class="status status-live">Live</span></p>
+    <h3><a href="https://ryanpocasset.github.io/DutchPatience3D/" target="_blank" rel="noopener">Dutch &amp; Patience Islands in 3D<span class="vh"> (opens in a new tab)</span></a></h3>
+    <p class="tile-desc">Two islands in Narragansett Bay in 3D, with every tree 5 meters (16 feet) and taller. Click a tree to look at it on its own, or color the islands by land cover, height or condition.</p>
+    <p class="tile-for">For land managers, educators and researchers</p>
+  </li>
+  <li class="tile cat-conservation" data-cat="conservation">
+    <div class="tile-shot"><img src="/tool-watuppa.webp" alt="Pollution source records mapped around North Watuppa Pond and Fall River" width="800" height="500" loading="lazy" decoding="async"></div>
+    <p class="tile-meta"><span class="tile-cat"><span class="swatch" aria-hidden="true"></span>Conservation and biodiversity</span> <span class="status status-live">Live</span></p>
+    <h3><a href="https://ryanpocasset.github.io/WatuppaSourceMap/" target="_blank" rel="noopener">Watuppa Ponds and Pocasset Swamp: pollution sources<span class="vh"> (opens in a new tab)</span></a></h3>
+    <p class="tile-desc">Every state and EPA pollution record around the Watuppa Ponds and the Pocasset Cedar Swamp, sorted by where each site drains, with drinking-water protection areas and land use since 1971.</p>
+    <p class="tile-for">For watershed groups, researchers and residents</p>
+  </li>
+  <li class="tile cat-conservation" data-cat="conservation">
+    <div class="tile-shot tile-soon" aria-hidden="true"><span>In development</span></div>
+    <p class="tile-meta"><span class="tile-cat"><span class="swatch" aria-hidden="true"></span>Conservation and biodiversity</span> <span class="status status-coming">Coming</span></p>
+    <h3>Vernal Pool Map</h3>
+    <p class="tile-desc">A statewide map of likely vernal pools, the small seasonal ponds that wood frogs and spotted salamanders need to breed.</p>
+    <p class="tile-for">For land trusts, agencies and conservation commissions</p>
+  </li>
+  <li class="tile cat-education" data-cat="education">
+    <div class="tile-shot"><img src="/tool-nativeswap.webp" alt="Swap finder in Native Plant Swaps for Rhode Island" width="800" height="500" loading="lazy" decoding="async"></div>
+    <p class="tile-meta"><span class="tile-cat"><span class="swatch" aria-hidden="true"></span>Education</span> <span class="status status-live">Live</span></p>
+    <h3><a href="https://ryanpocasset.github.io/RINativeSwap/" target="_blank" rel="noopener">Native Plant Swaps for Rhode Island<span class="vh"> (opens in a new tab)</span></a></h3>
+    <p class="tile-desc">Spot the invasive plants in your yard, see why they're a problem, pick a native plant that does the same job, and find where to buy it close to home.</p>
+    <p class="tile-for">For homeowners, gardeners and landscapers</p>
+  </li>
+  <li class="tile cat-education" data-cat="education">
+    <div class="tile-shot"><img src="/tool-pulaski.webp" alt="3D view of the slash-wall cut in the George Washington Management Area" width="800" height="500" loading="lazy" decoding="async"></div>
+    <p class="tile-meta"><span class="tile-cat"><span class="swatch" aria-hidden="true"></span>Education</span> <span class="status status-live">Live</span></p>
+    <h3><a href="https://ryanpocasset.github.io/PulaskiSlashWall3D/" target="_blank" rel="noopener">Pulaski Slash Wall in 3D<span class="vh"> (opens in a new tab)</span></a></h3>
+    <p class="tile-desc">A 3D before-and-after of a 2022 cut in the George Washington Management Area, where a wall of treetops and branches keeps deer out. See how the forest grows back on each side of it.</p>
+    <p class="tile-for">For foresters, land managers and educators</p>
+  </li>
+  <li class="tile cat-education" data-cat="education">
+    <div class="tile-shot"><img src="/tool-wlt.webp" alt="Westerly Land Trust properties mapped over aerial imagery" width="800" height="500" loading="lazy" decoding="async"></div>
+    <p class="tile-meta"><span class="tile-cat"><span class="swatch" aria-hidden="true"></span>Education</span> <span class="status status-live">Live</span></p>
+    <h3><a href="https://ryanpocasset.github.io/WesterlyLandTrust/" target="_blank" rel="noopener">Westerly Land Trust Historic Landscape Map<span class="vh"> (opens in a new tab)</span></a></h3>
+    <p class="tile-desc">Westerly Land Trust's 26 properties, about 1,990 acres, through time: aerial photos from 1939, the early 1950s and 1962 beside today's, with historic grassland and old forest.</p>
+    <p class="tile-for">For land trusts, stewards and local historians</p>
+  </li>
+  <li class="tile cat-community" data-cat="community">
+    <div class="tile-shot"><img src="/tool-cuttyhunk.webp" alt="Cuttyhunk Island in 3D, colored by land cover" width="800" height="500" loading="lazy" decoding="async"></div>
+    <p class="tile-meta"><span class="tile-cat"><span class="swatch" aria-hidden="true"></span>Community support</span> <span class="status status-live">Live</span></p>
+    <h3><a href="https://agiks.org/Cuttyhunk/" target="_blank" rel="noopener">Cuttyhunk Island in 3D<span class="vh"> (opens in a new tab)</span></a></h3>
+    <p class="tile-desc">Cuttyhunk Island in Buzzards Bay in 3D: the village and harbor, the ponds, shrubland and grassland, where high tides and storm floods reach, and how the island's fresh water moves.</p>
+    <p class="tile-for">For residents, the town and land stewards</p>
+  </li>
+  <li class="tile cat-community" data-cat="community">
+    <div class="tile-shot"><img src="/tool-farm2inst.webp" alt="Front page of the RI Farm-to-Institution Navigator" width="800" height="500" loading="lazy" decoding="async"></div>
+    <p class="tile-meta"><span class="tile-cat"><span class="swatch" aria-hidden="true"></span>Community support</span> <span class="status status-live">Live</span></p>
+    <h3><a href="https://ryanpocasset.github.io/RIFarmToInstitution/" target="_blank" rel="noopener">RI Farm-to-Institution Navigator<span class="vh"> (opens in a new tab)</span></a></h3>
+    <p class="tile-desc">For Rhode Island farmers, ranchers, growers and fishers who want to sell to schools, hospitals, state facilities and food banks: who buys, what each buyer asks of you and whether a price pays.</p>
+    <p class="tile-for">For farmers, ranchers, growers and fishers</p>
+  </li>
+  <li class="tile cat-community" data-cat="community">
+    <div class="tile-shot"><img src="/tool-oceanhour.webp" alt="Ocean Hour Farm fields with land cover and water flow paths" width="800" height="500" loading="lazy" decoding="async"></div>
+    <p class="tile-meta"><span class="tile-cat"><span class="swatch" aria-hidden="true"></span>Community support</span> <span class="status status-live">Live</span></p>
+    <h3><a href="https://ryanpocasset.github.io/OceanHourFarm/" target="_blank" rel="noopener">Ocean Hour Farm Map<span class="vh"> (opens in a new tab)</span></a></h3>
+    <p class="tile-desc">Ocean Hour Farm's two fields on Newport Neck: land cover, ledge and soils, and how water moves from the fields to the sea, with map stories and photos back to 1939.</p>
+    <p class="tile-for">For farmers, educators and land stewards</p>
+  </li>
+  <li class="tile cat-community" data-cat="community">
+    <div class="tile-shot"><img src="/tool-woonasquatucket.webp" alt="3D model of Greenway parks along the Woonasquatucket River" width="800" height="500" loading="lazy" decoding="async"></div>
+    <p class="tile-meta"><span class="tile-cat"><span class="swatch" aria-hidden="true"></span>Community support</span> <span class="status status-live">Live</span></p>
+    <h3><a href="https://ryanpocasset.github.io/WoonasquatucketGreenway3D/" target="_blank" rel="noopener">Woonasquatucket River Greenway in 3D<span class="vh"> (opens in a new tab)</span></a></h3>
+    <p class="tile-desc">The Woonasquatucket River Greenway's parks in 3D: a tree inventory, canopy change since 2011, open space for planting and a calculator for canopy goals.</p>
+    <p class="tile-for">For urban foresters, watershed groups and planners</p>
+  </li>
+  <li class="tile cat-community" data-cat="community">
+    <div class="tile-shot"><img src="/tool-climate.webp" alt="Station map of Rhode Island&#x27;s NOAA weather stations" width="800" height="500" loading="lazy" decoding="async"></div>
+    <p class="tile-meta"><span class="tile-cat"><span class="swatch" aria-hidden="true"></span>Community support</span> <span class="status status-live">Live</span></p>
+    <h3><a href="https://dem.ri.gov/environmental-protection-bureau/air-resources/climatology/data-and-maps" target="_blank" rel="noopener">Rhode Island Climate Data<span class="vh"> (opens in a new tab)</span></a></h3>
+    <p class="tile-desc">Rhode Island's weather records on RIDEM's State Climate Office pages: monthly data for every active NOAA station, and state and county maps back to 1895. Built by AGIKS, it updates on its own.</p>
+    <p class="tile-for">For farmers, planners and researchers</p>
+    <p class="tile-more"><a href="https://dem.ri.gov/environmental-protection-bureau/air-resources/climatology/station-data" target="_blank" rel="noopener">Station data<span class="vh"> (opens in a new tab)</span></a> <a href="https://dem.ri.gov/environmental-protection-bureau/air-resources/climatology/climate-maps" target="_blank" rel="noopener">State and county maps<span class="vh"> (opens in a new tab)</span></a></p>
+  </li>
+  </ul>
 </section>
 
-<div class="wrap">
-<section class="group" aria-labelledby="cat-water-and-climate">
-  <h2 id="cat-water-and-climate">Water and climate</h2>
-  <div class="cards">
-<article class="tool">
-  <a class="shot" href="https://dem.ri.gov/environmental-protection-bureau/air-resources/climatology/data-and-maps" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/tool-climate.webp" alt="Station map of Rhode Island&#x27;s NOAA weather stations" width="800" height="500" loading="lazy" decoding="async"></a>
-  <p class="status status-live">Live</p>
-  <h3>Rhode Island Climate Data</h3>
-  <p class="desc">Rhode Island&#x27;s weather records, now published on RIDEM&#x27;s State Climate Office pages: a map of NOAA weather stations with current and historical coverage, monthly temperature, precipitation, snowfall, and heating and cooling degree days (how much heating or cooling each month called for) for every active station, and monthly state and county maps back to 1895. Built by AGIKS for RIDEM&#x27;s climatology program, it updates on its own as NOAA releases new data.</p>
-  <p class="for">For farmers, planners and researchers</p>
-  <p class="links"><a class="open" href="https://dem.ri.gov/environmental-protection-bureau/air-resources/climatology/data-and-maps" target="_blank" rel="noopener">Open data and maps<span class="vh"> Rhode Island Climate Data (opens in a new tab)</span></a>
-    <a href="https://dem.ri.gov/environmental-protection-bureau/air-resources/climatology/station-data" target="_blank" rel="noopener">Station data<span class="vh"> (opens in a new tab)</span></a>
-    <a href="https://dem.ri.gov/environmental-protection-bureau/air-resources/climatology/climate-maps" target="_blank" rel="noopener">State and county maps<span class="vh"> (opens in a new tab)</span></a>
-  </p>
-</article>
-<article class="tool">
-  <a class="shot" href="https://ryanpocasset.github.io/WatuppaSourceMap/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/tool-watuppa.webp" alt="Pollution source records mapped around North Watuppa Pond and Fall River" width="800" height="500" loading="lazy" decoding="async"></a>
-  <p class="status status-live">Live</p>
-  <h3>Watuppa Ponds and Pocasset Swamp: pollution sources</h3>
-  <p class="desc">Maps every state and EPA record of cleanups, brownfields, waste, toxic releases, fuel tanks, discharge permits and outfall pipes around the Watuppa Ponds, Stafford Pond, Sucker Brook and the Pocasset Cedar Swamp (Fall River and Westport, MA, and Tiverton, RI), sorted by where each site&#x27;s runoff drains. Drinking-water protection areas, monitoring stations and land use from 1971 to 2020 are on the map too.</p>
-  <p class="for">For watershed groups, researchers and residents</p>
-  <p class="links"><a class="open" href="https://ryanpocasset.github.io/WatuppaSourceMap/" target="_blank" rel="noopener">Open<span class="vh"> Watuppa Ponds and Pocasset Swamp: pollution sources (opens in a new tab)</span></a>
-  </p>
-</article>
-<article class="tool">
-  <a class="shot" href="https://ryanpocasset.github.io/Quonochontaug/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/tool-quonochontaug.webp" alt="Quonochontaug Pond depth zones over aerial imagery" width="800" height="500" loading="lazy" decoding="async"></a>
-  <p class="status status-live">Live</p>
-  <h3>Quonochontaug Pond</h3>
-  <p class="desc">Quonochontaug Pond in Westerly and Charlestown, mapped for anyone who uses or cares for it: algae and water testing from 2006 to 2024, surface temperature since 1984, depth, bottom and shoreline, and the water flowing in from the ocean, groundwater and streams. A 3D tab shows the pond floor, the barrier and shore, every tree 5 meters (16 feet) and taller, and sea-level rise.</p>
-  <p class="for">For residents, pond users and researchers</p>
-  <p class="links"><a class="open" href="https://ryanpocasset.github.io/Quonochontaug/" target="_blank" rel="noopener">Open<span class="vh"> Quonochontaug Pond (opens in a new tab)</span></a>
-  </p>
-</article>
-  </div>
-</section>
-<section class="group" aria-labelledby="cat-wildlife-and-habitat">
-  <h2 id="cat-wildlife-and-habitat">Wildlife and habitat</h2>
-  <div class="cards">
-<article class="tool">
-  <a class="shot" href="https://ryanpocasset.github.io/RIAvianFlux/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/tool-avianflux.webp" alt="Weekly habitat change table from Rhode Island Avian Flux" width="800" height="500" loading="lazy" decoding="async"></a>
-  <p class="status status-prototype">Prototype</p>
-  <h3>Rhode Island Avian Flux</h3>
-  <p class="desc">Shows how birds use Rhode Island&#x27;s habitats week by week. Repeat eBird checklists from established birding hotspots feed a model that maps where each species is likely using the landscape this week and how that changed from last week. Search for a species, or pick a group of birds, to map it.</p>
-  <p class="for">For birders, land managers and researchers</p>
-  <p class="caveat">Prototype: still being tested. Not for regulatory use, so check conditions in the field.</p>
-  <p class="links"><a class="open" href="https://ryanpocasset.github.io/RIAvianFlux/" target="_blank" rel="noopener">Open<span class="vh"> Rhode Island Avian Flux (opens in a new tab)</span></a>
-  </p>
-</article>
-<article class="tool">
-  <a class="shot" href="https://ryanpocasset.github.io/RINativeSwap/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/tool-nativeswap.webp" alt="Swap finder in Native Plant Swaps for Rhode Island" width="800" height="500" loading="lazy" decoding="async"></a>
-  <p class="status status-live">Live</p>
-  <h3>Native Plant Swaps for Rhode Island</h3>
-  <p class="desc">Spot the invasive plants in your yard, see why they&#x27;re a problem, choose a native plant that does the same job, and find where to buy it close to home.</p>
-  <p class="for">For homeowners, gardeners and landscapers</p>
-  <p class="links"><a class="open" href="https://ryanpocasset.github.io/RINativeSwap/" target="_blank" rel="noopener">Open<span class="vh"> Native Plant Swaps for Rhode Island (opens in a new tab)</span></a>
-  </p>
-</article>
-<article class="tool">
-  <div class="shot shot-coming" aria-hidden="true"><span>In development</span></div>
-  <p class="status status-coming">Coming</p>
-  <h3>Vernal Pool Map (AGIKS-Omega)</h3>
-  <p class="desc">A statewide map of likely vernal pools, the small seasonal ponds that wood frogs and spotted salamanders need to breed, found with lidar and leaf-off aerial photos.</p>
-  <p class="for">For land trusts, agencies and conservation commissions</p>
-</article>
-  </div>
-</section>
-<section class="group" aria-labelledby="cat-forests-and-land">
-  <h2 id="cat-forests-and-land">Forests and land</h2>
-  <div class="cards">
-<article class="tool">
-  <a class="shot" href="https://ryanpocasset.github.io/DutchPatience3D/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/tool-dutchpatience.webp" alt="3D lidar model of Dutch Island with its tallest trees labeled" width="800" height="500" loading="lazy" decoding="async"></a>
-  <p class="status status-live">Live</p>
-  <h3>Dutch &amp; Patience Islands in 3D (AGIKS-psi)</h3>
-  <p class="desc">A 3D model of Dutch and Patience Islands in Narragansett Bay, built from lidar and aerial photos. Every tree 5 meters (16 feet) and taller is mapped. Click any tree to look at it on its own, or color the islands by land cover, tree height, leaf type, tree condition or growth from 2011 to 2022.</p>
-  <p class="for">For land managers, educators and researchers</p>
-  <p class="links"><a class="open" href="https://ryanpocasset.github.io/DutchPatience3D/" target="_blank" rel="noopener">Open<span class="vh"> Dutch &amp; Patience Islands in 3D (AGIKS-psi) (opens in a new tab)</span></a>
-  </p>
-</article>
-<article class="tool">
-  <a class="shot" href="https://ryanpocasset.github.io/PulaskiSlashWall3D/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/tool-pulaski.webp" alt="3D view of the slash-wall cut with aerial imagery draped on lidar" width="800" height="500" loading="lazy" decoding="async"></a>
-  <p class="status status-live">Live</p>
-  <h3>Pulaski Slash Wall in 3D (AGIKS-psi)</h3>
-  <p class="desc">A 3D before-and-after of RIDEM&#x27;s 2022 slash-wall cut in the George Washington Management Area. It tracks how the forest grows back where a wall built from the cut treetops and branches keeps deer out, compared with the browsed ground beside it.</p>
-  <p class="for">For foresters, land managers and educators</p>
-  <p class="links"><a class="open" href="https://ryanpocasset.github.io/PulaskiSlashWall3D/" target="_blank" rel="noopener">Open<span class="vh"> Pulaski Slash Wall in 3D (AGIKS-psi) (opens in a new tab)</span></a>
-  </p>
-</article>
-<article class="tool">
-  <a class="shot" href="https://ryanpocasset.github.io/WoonasquatucketGreenway3D/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/tool-woonasquatucket.webp" alt="3D lidar model of Greenway parks along the Woonasquatucket River" width="800" height="500" loading="lazy" decoding="async"></a>
-  <p class="status status-live">Live</p>
-  <h3>Woonasquatucket River Greenway in 3D (AGIKS-psi)</h3>
-  <p class="desc">The Woonasquatucket River Watershed Council&#x27;s Greenway sites in 3D, including Westcott Park and the Leo Bouchard Conservation Center: a tree inventory from lidar, canopy change since 2011, open space for planting and a calculator for canopy goals.</p>
-  <p class="for">For urban foresters, watershed groups and planners</p>
-  <p class="links"><a class="open" href="https://ryanpocasset.github.io/WoonasquatucketGreenway3D/" target="_blank" rel="noopener">Open<span class="vh"> Woonasquatucket River Greenway in 3D (AGIKS-psi) (opens in a new tab)</span></a>
-  </p>
-</article>
-<article class="tool">
-  <a class="shot" href="https://ryanpocasset.github.io/WesterlyLandTrust/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/tool-wlt.webp" alt="Westerly Land Trust properties mapped over aerial imagery" width="800" height="500" loading="lazy" decoding="async"></a>
-  <p class="status status-live">Live</p>
-  <h3>Westerly Land Trust Historic Landscape Map</h3>
-  <p class="desc">Westerly Land Trust&#x27;s 26 properties, about 1,990 acres, through time: aerial photos from 1939, the early 1950s and 1962 beside today&#x27;s, with historic grassland, conifers, forest standing since 1939 and landforms mapped from lidar.</p>
-  <p class="for">For land trusts, stewards and local historians</p>
-  <p class="links"><a class="open" href="https://ryanpocasset.github.io/WesterlyLandTrust/" target="_blank" rel="noopener">Open<span class="vh"> Westerly Land Trust Historic Landscape Map (opens in a new tab)</span></a>
-  </p>
-</article>
-  </div>
-</section>
-<section class="group" aria-labelledby="cat-farms-and-food">
-  <h2 id="cat-farms-and-food">Farms and food</h2>
-  <div class="cards">
-<article class="tool">
-  <a class="shot" href="https://ryanpocasset.github.io/RIFarmToInstitution/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/tool-farm2inst.webp" alt="Front page of the RI Farm-to-Institution Navigator" width="800" height="500" loading="lazy" decoding="async"></a>
-  <p class="status status-live">Live</p>
-  <h3>RI Farm-to-Institution Navigator</h3>
-  <p class="desc">For Rhode Island farmers, ranchers, growers and fishers who want to sell to schools, colleges, hospitals, state facilities and food banks. Pick a county to see what&#x27;s grown there, who buys and who can help, then check what each buyer will ask of you and work out whether a case price pays.</p>
-  <p class="for">For farmers, ranchers, growers and fishers</p>
-  <p class="links"><a class="open" href="https://ryanpocasset.github.io/RIFarmToInstitution/" target="_blank" rel="noopener">Open<span class="vh"> RI Farm-to-Institution Navigator (opens in a new tab)</span></a>
-  </p>
-</article>
-<article class="tool">
-  <a class="shot" href="https://ryanpocasset.github.io/OceanHourFarm/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/tool-oceanhour.webp" alt="Ocean Hour Farm fields with land cover and water flow paths" width="800" height="500" loading="lazy" decoding="async"></a>
-  <p class="status status-live">Live</p>
-  <h3>Ocean Hour Farm Map</h3>
-  <p class="desc">Ocean Hour Farm&#x27;s two fields on Newport Neck: land cover, ledge and soils, and how water moves from the fields to Brenton Cove and Rhode Island Sound, with flow paths, travel times and storm runoff. Map stories, with aerial photos back to 1939, tie the ground to its people and its water.</p>
-  <p class="for">For farmers, educators and land stewards</p>
-  <p class="links"><a class="open" href="https://ryanpocasset.github.io/OceanHourFarm/" target="_blank" rel="noopener">Open<span class="vh"> Ocean Hour Farm Map (opens in a new tab)</span></a>
-  </p>
-</article>
+<section class="light-band" aria-labelledby="more-h">
+  <div class="wrap split">
+    <h2 id="more-h">Need more than the public version?</h2>
+    <div>
+      <p>Some AGIKS tools sit behind a sign-in because they hold sensitive locations, parcel detail or a partner's own data. Tribal, nonprofit and community partners get access free through the nonprofit program. Organizations can subscribe through consulting.</p>
+      <p class="actions"><a class="btn btn-primary" href="/nonprofits#partner">Partner access</a> <a class="btn btn-ink" href="/consulting#plans">Plans for organizations</a> <a href="/signin">Sign in</a></p>
+    </div>
   </div>
 </section>
 </div>
-
-<section class="section wrap" aria-labelledby="more-h">
-  <h2 id="more-h">Need more than the public version?</h2>
-  <p>Some AGIKS tools sit behind a sign-in because they hold sensitive locations, parcel detail or a partner's own data. Tribal, nonprofit and community partners get access free, and organizations can subscribe.</p>
-  <p><a href="/plans">See plans &amp; access</a></p>
-</section>
 </main>
 
-<aside class="contact navy" id="contact" aria-labelledby="contact-h">
+<aside class="contact" id="contact" aria-labelledby="contact-h">
   <div class="wrap">
-    <h2 id="contact-h">Work with AGIKS</h2>
-    <p>Ask about a project, a plan or partner access, or get help with a free tool. Include your name, your organization and a few lines about what you need.</p>
-    <p class="actions"><a class="btn btn-primary" href="#contact" data-mail="AGIKS inquiry" data-body="inquiry" data-show>Email us</a></p>
-    <p class="addr" id="addr"><noscript>ryan at agiks dot org</noscript></p>
+    <img class="contact-mark" src="/brand-mark-lg.webp" width="215" height="300" loading="lazy" decoding="async" alt="">
+    <div>
+      <h2 id="contact-h">Work with AGIKS</h2>
+      <p>Tell us what you're working on. Nonprofit, Tribal and community groups start with a short needs assessment. Agencies, businesses and landowners send a consulting inquiry.</p>
+      <p class="actions"><a class="btn btn-primary" href="/contact#needs">Start a needs assessment</a> <a class="btn btn-secondary" href="/contact#consulting">Ask about consulting</a></p>
+      <p class="addr">Or email Ryan directly at <a href="/contact" data-mail="AGIKS inquiry" data-show>ryan at agiks dot org</a></p>
+    </div>
   </div>
 </aside>
 
 <footer class="site-foot">
   <div class="wrap foot-grid">
-    <div class="foot-brand">
-      <img src="/icon-192.png" width="52" height="52" alt="">
-      <div>
-        <p class="name">AGIKS</p>
-        <p class="tag">spirit of the land</p>
-      </div>
-    </div>
+    <img class="foot-lockup" src="/brand-lockup.webp" width="640" height="286" loading="lazy" decoding="async" alt="AGIKS, Advanced Geospatial Initiative for Kincentric Stewardship">
     <div>
+      <p class="foot-small">AGIKS means spirit of the land. The nonprofit program is in partnership with the Pocasset Pokanoket Land Trust.</p>
       <p class="foot-small">Free tools are free to use. All rights reserved. Cite as AGIKS.</p>
       <p class="foot-small">Public tools never include cultural sites, sensitive species locations or landowner information. <a href="/about#data">How AGIKS handles data</a></p>
     </div>
     <ul class="foot-nav">
       <li><a href="/tools">Free tools</a></li>
-      <li><a href="/services">Services</a></li>
-      <li><a href="/plans">Plans &amp; access</a></li>
+      <li><a href="/nonprofits">Nonprofits</a></li>
+      <li><a href="/consulting">Consulting</a></li>
       <li><a href="/about">About</a></li>
-      <li><a href="/plans#sign-in">Sign in</a></li>
+      <li><a href="/contact">Contact</a></li>
+      <li><a href="/signin">Sign in</a></li>
     </ul>
   </div>
 </footer>

@@ -4,9 +4,7 @@
 (function () {
   var a = ['ryan', 'agiks.org'].join('@');
   var bodies = {
-    inquiry: 'Name:\nOrganization:\nWhat can we help with?\nTell us about your project:\n',
-    partner: 'Name:\nOrganization:\nEmail you will sign in with:\nTool you need:\nWhat it is for:\nWhen your project ends:\n',
-    plan: 'Name:\nOrganization:\nTools or area you need:\nHow many people need sign-ins:\n',
+    inquiry: 'Name:\nOrganization:\nWhat can we help with?\n',
     signin: 'Name:\nOrganization:\nTool you are trying to open:\n'
   };
   var links = document.querySelectorAll('a[data-mail]');
@@ -15,10 +13,10 @@
     var body = bodies[el.getAttribute('data-body') || ''];
     el.href = 'mailto:' + a + '?subject=' + encodeURIComponent(el.getAttribute('data-mail')) +
       (body ? '&body=' + encodeURIComponent(body) : '');
-    if (el.hasAttribute('data-show')) el.textContent = 'Email ' + a;
+    if (el.hasAttribute('data-show')) el.textContent = a;
   }
-  var addr = document.getElementById('addr');
-  if (addr) addr.textContent = 'Opens your email app with a short template.';
+  var spots = document.querySelectorAll('[data-addr]');
+  for (var j = 0; j < spots.length; j++) spots[j].textContent = a;
 })();
 
 /* A stippled lidar transect: ground, canopy and water returns. Drawn, not real data. */
