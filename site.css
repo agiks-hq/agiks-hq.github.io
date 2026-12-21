@@ -145,6 +145,8 @@ h3 {
 .site-nav ul a:hover { color: var(--shell); }
 .site-nav ul a[aria-current="page"] { color: var(--shell); border-bottom-color: var(--ochre); }
 .site-nav .nav-signin { padding-left: 1.6rem; border-left: 1px solid var(--line-strong); }
+/* On phones Sign in wraps onto its own line, so drop the divider there. */
+@media (max-width: 30rem) { .site-nav .nav-signin { padding-left: 0; border-left: 0; } }
 
 /* On wide screens the home nav sits over the island. */
 @media (min-width: 56rem) {
