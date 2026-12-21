@@ -9,12 +9,12 @@ routes = [{ pattern = "forms.agiks.org", custom_domain = true }]
 
 [vars]
 FROM = "forms@agiks.org"
+# The verified destination address that ryan@agiks.org forwards to
+# (Cloudflare dashboard > Email Routing > Destination addresses).
+TO = "REPLACE-WITH-YOUR-VERIFIED-DESTINATION@example.com"
 
 [[send_email]]
 name = "EMAIL"
-# The verified destination address that ryan@agiks.org forwards to
-# (Cloudflare dashboard > Email Routing > Destination addresses).
-destination_address = "REPLACE-WITH-YOUR-VERIFIED-DESTINATION@example.com"
 
 # Optional: at most 5 messages a minute from one IP address.
 [[ratelimits]]

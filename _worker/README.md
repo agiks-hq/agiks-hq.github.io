@@ -23,14 +23,14 @@ limits.
 
 1. Workers & Pages > Create > Worker. Name it `agiks-forms`, deploy the starter, then
    Edit code, replace everything with `forms.js`, and deploy.
-2. The Worker's Settings > Bindings > Add > Send email. Variable name `EMAIL`, destination
-   address: the verified Gmail address.
-3. Settings > Variables and secrets > Add: `FROM` = `forms@agiks.org`.
+2. The Worker's Settings > Bindings > Add binding > Email Service. Variable name `EMAIL`.
+3. Settings > Variables and secrets > Add: `FROM` = `forms@agiks.org`, and `TO` = the verified
+   Gmail address.
 4. Settings > Domains & Routes > Add > Custom domain: `forms.agiks.org`.
 
 ## Or with Wrangler
 
-Put the verified Gmail address in `destination_address` in `wrangler.toml`, then:
+Put the verified Gmail address in `TO` in `wrangler.toml`, then:
 
 ```
 cd _worker

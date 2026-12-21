@@ -72,9 +72,11 @@ export default {
       .trim() + `\n\nSent from the ${kind.toLowerCase()} form at agiks.org/contact. Reply to this email to answer ${name}.\n`;
 
     try {
-      /* No "to": the binding's destination_address (the verified address that ryan@agiks.org forwards to) is used. */
+      /* TO is the verified Email Routing destination that ryan@agiks.org forwards to. If the
+         binding has a destination_address instead, leave TO unset and that address is used. */
       await env.EMAIL.send({
         from: { email: env.FROM || "forms@agiks.org", name: "AGIKS website" },
+        to: env.TO || undefined,
         replyTo: { email, name },
         subject: oneLine(`${kind}: ${org}`, 180),
         text,
