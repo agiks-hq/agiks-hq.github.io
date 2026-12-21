@@ -70,6 +70,7 @@ body {
 }
 
 img { max-width: 100%; }
+[hidden] { display: none !important; }
 p { text-wrap: pretty; }
 
 a { color: var(--shell); text-decoration-color: var(--line-strong); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
