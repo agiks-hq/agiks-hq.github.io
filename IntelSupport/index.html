@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intelligence Support | AGIKS</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="AGIKS Intelligence Support: a short needs assessment for federal contractors.">
+<meta name="theme-color" content="#0F1E35">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the questions</a>
+<header class="top">
+  <div class="in">
+    <img class="mark" src="brand-mark.webp" width="74" height="104" alt="">
+    <img class="word" src="brand-wordmark.webp" width="154" height="52" alt="AGIKS">
+  </div>
+</header>
+
+<main id="main">
+  <!-- Welcome -->
+  <section class="card page" id="p-welcome" aria-labelledby="welcome-h">
+    <p class="for" id="for-line" hidden>Prepared for <strong id="for-name"></strong></p>
+    <h1 id="welcome-h" tabindex="-1">Intelligence Support</h1>
+    <p class="lead">A short set of questions about your company, so AGIKS can help you find, bid on and win federal work.</p>
+    <ul class="facts">
+      <li>Takes about 10 minutes</li>
+      <li>Skip anything you're not sure about</li>
+      <li>Your answers save on this computer as you go, so you can stop and come back</li>
+    </ul>
+    <p class="start-row"><button class="btn btn-go btn-wide" type="button" id="start">Start</button></p>
+    <p class="resume-note" id="resume-note" hidden>You started this before. <button class="linkbtn" type="button" id="start-over">Clear my answers and start over</button></p>
+    <div class="alt">
+      <p class="alt-h">Other ways to do this</p>
+      <button class="linkbtn" type="button" id="callback-open">Rather talk it through? Ask Ryan to call you</button>
+      <button class="linkbtn" type="button" id="print-questions">Print the questions on paper</button>
+    </div>
+  </section>
+
+  <!-- Ask Ryan to call -->
+  <section class="card page" id="p-callback" aria-labelledby="callback-h" hidden>
+    <h2 id="callback-h" tabindex="-1">Ask Ryan to call you</h2>
+    <p class="muted">Leave your details and Ryan Healey from AGIKS will call to go through the questions with you.</p>
+    <form id="callback" novalidate>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="error" role="alert" hidden></p>
+      <div class="q"><label><span class="qt">Your name <span class="tag">Required</span></span><input type="text" name="Name" autocomplete="name" maxlength="100" required data-need="your name"></label></div>
+      <div class="q"><label><span class="qt">Company <span class="tag">Required</span></span><input type="text" name="Organization" autocomplete="organization" maxlength="120" required data-need="your company"></label></div>
+      <div class="q"><label><span class="qt">Phone number <span class="tag">Required</span></span><input type="tel" name="Phone" autocomplete="tel" maxlength="40" required data-need="your phone number"></label></div>
+      <div class="q"><label><span class="qt">Email <span class="tag">Required</span></span><span class="help">So Ryan can confirm a time.</span><input type="email" name="Email" autocomplete="email" maxlength="200" required data-need="your email"></label></div>
+      <div class="q"><label><span class="qt">Best days and times to call <span class="tag">Optional</span></span><input type="text" name="Best time to call" maxlength="120" placeholder="For example, weekday mornings"></label></div>
+      <div class="nav">
+        <button class="btn btn-back" type="button" data-home>Back</button>
+        <button class="btn btn-go" type="submit">Send request</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Progress, shown on the question pages -->
+  <div class="progress" id="progress" hidden>
+    <p id="progress-text"></p>
+    <div class="bar" aria-hidden="true"><i id="progress-bar"></i></div>
+  </div>
+
+  <form id="intel" novalidate>
+    <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <!-- 1 -->
+    <section class="card page step" data-title="About you" aria-labelledby="s1-h" hidden>
+      <h2 id="s1-h" tabindex="-1">About you</h2>
+      <p class="error" role="alert" hidden></p>
+      <div class="q"><label><span class="qt">Your name <span class="tag">Required</span></span><input type="text" name="Name" autocomplete="name" maxlength="100" required data-need="your name"></label></div>
+      <div class="q"><label><span class="qt">Company <span class="tag">Required</span></span><input type="text" name="Organization" autocomplete="organization" maxlength="120" required data-need="your company"></label></div>
+      <div class="q"><label><span class="qt">Email <span class="tag">Required</span></span><input type="email" name="Email" autocomplete="email" maxlength="200" required data-need="your email"></label></div>
+      <div class="q"><label><span class="qt">Phone number <span class="tag">Optional</span></span><input type="tel" name="Phone" autocomplete="tel" maxlength="40"></label></div>
+      <div class="q"><label><span class="qt">Your job title <span class="tag">Optional</span></span><input type="text" name="Job title" autocomplete="organization-title" maxlength="120"></label></div>
+      <div class="nav">
+        <button class="btn btn-back" type="button" data-home>Back</button>
+        <button class="btn btn-go" type="button" data-next>Next</button>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="card page step" data-title="Your company" aria-labelledby="s2-h" hidden>
+      <h2 id="s2-h" tabindex="-1">Your company</h2>
+      <p class="error" role="alert" hidden></p>
+      <div class="q"><label><span class="qt">What does your company do? <span class="tag">Required</span></span><span class="help">A few sentences is plenty: the services you offer and who you do them for.</span><textarea name="What the company does" rows="5" maxlength="2000" required data-need="a few words about what your company does"></textarea></label></div>
+      <fieldset class="q">
+        <legend class="qt">What kinds of work do you do?</legend>
+        <p class="help">Tick all that apply.</p>
+        <div class="opts two">
+          <label class="opt"><input type="checkbox" name="Kinds of work" value="Information technology and cybersecurity"> Information technology and cybersecurity</label>
+          <label class="opt"><input type="checkbox" name="Kinds of work" value="Engineering and construction"> Engineering and construction</label>
+          <label class="opt"><input type="checkbox" name="Kinds of work" value="Environmental and natural resources"> Environmental and natural resources</label>
+          <label class="opt"><input type="checkbox" name="Kinds of work" value="Mapping and GIS"> Mapping and GIS</label>
+          <label class="opt"><input type="checkbox" name="Kinds of work" value="Energy"> Energy</label>
+          <label class="opt"><input type="checkbox" name="Kinds of work" value="Buildings and facilities"> Buildings and facilities</label>
+          <label class="opt"><input type="checkbox" name="Kinds of work" value="Agriculture"> Agriculture</label>
+          <label class="opt"><input type="checkbox" name="Kinds of work" value="Something else"> Something else</label>
+        </div>
+      </fieldset>
+      <fieldset class="q">
+        <legend class="qt">Which federal agencies do you work for, or want to?</legend>
+        <p class="help">Tick all that apply.</p>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="Agencies" value="Defense, including the Army Corps of Engineers"> Defense, including the Army Corps of Engineers</label>
+          <label class="opt"><input type="checkbox" name="Agencies" value="Interior: Park Service, Fish and Wildlife, Land Management, Indian Affairs"> Interior: Park Service, Fish and Wildlife, Land Management, Indian Affairs</label>
+          <label class="opt"><input type="checkbox" name="Agencies" value="Agriculture: Forest Service, NRCS"> Agriculture: Forest Service, NRCS</label>
+          <label class="opt"><input type="checkbox" name="Agencies" value="Environmental Protection Agency"> Environmental Protection Agency</label>
+          <label class="opt"><input type="checkbox" name="Agencies" value="Energy"> Energy</label>
+          <label class="opt"><input type="checkbox" name="Agencies" value="Homeland Security and FEMA"> Homeland Security and FEMA</label>
+          <label class="opt"><input type="checkbox" name="Agencies" value="Veterans Affairs"> Veterans Affairs</label>
+          <label class="opt"><input type="checkbox" name="Agencies" value="Other, or not sure yet"> Other, or not sure yet</label>
+        </div>
+      </fieldset>
+      <fieldset class="q">
+        <legend class="qt">How long has your company done federal work?</legend>
+        <div class="opts two">
+          <label class="opt"><input type="radio" name="Years doing federal work" value="Not yet"> Not yet</label>
+          <label class="opt"><input type="radio" name="Years doing federal work" value="Less than 2 years"> Less than 2 years</label>
+          <label class="opt"><input type="radio" name="Years doing federal work" value="2 to 5 years"> 2 to 5 years</label>
+          <label class="opt"><input type="radio" name="Years doing federal work" value="More than 5 years"> More than 5 years</label>
+        </div>
+      </fieldset>
+      <fieldset class="q">
+        <legend class="qt">Is your company registered in SAM.gov?</legend>
+        <div class="opts three">
+          <label class="opt"><input type="radio" name="Registered in SAM.gov" value="Yes"> Yes</label>
+          <label class="opt"><input type="radio" name="Registered in SAM.gov" value="Not yet"> Not yet</label>
+          <label class="opt"><input type="radio" name="Registered in SAM.gov" value="Not sure"> Not sure</label>
+        </div>
+      </fieldset>
+      <fieldset class="q">
+        <legend class="qt">Business size and status</legend>
+        <p class="help">Tick any that apply.</p>
+        <div class="opts two">
+          <label class="opt"><input type="checkbox" name="Business size and status" value="Small business"> Small business</label>
+          <label class="opt"><input type="checkbox" name="Business size and status" value="8(a)"> 8(a)</label>
+          <label class="opt"><input type="checkbox" name="Business size and status" value="HUBZone"> HUBZone</label>
+          <label class="opt"><input type="checkbox" name="Business size and status" value="Veteran-owned"> Veteran-owned</label>
+          <label class="opt"><input type="checkbox" name="Business size and status" value="Women-owned"> Women-owned</label>
+          <label class="opt"><input type="checkbox" name="Business size and status" value="Large business"> Large business</label>
+          <label class="opt"><input type="checkbox" name="Business size and status" value="Not sure"> Not sure</label>
+        </div>
+      </fieldset>
+      <div class="q"><label><span class="qt">UEI, CAGE code or NAICS codes <span class="tag">Optional</span></span><span class="help">Only if you have them handy. We can look them up.</span><input type="text" name="UEI, CAGE or NAICS" maxlength="200"></label></div>
+      <div class="nav">
+        <button class="btn btn-back" type="button" data-back>Back</button>
+        <button class="btn btn-go" type="button" data-next>Next</button>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="card page step" data-title="Finding work" aria-labelledby="s3-h" hidden>
+      <h2 id="s3-h" tabindex="-1">Finding and winning work</h2>
+      <p class="error" role="alert" hidden></p>
+      <fieldset class="q">
+        <legend class="qt">How do you find work to bid on now?</legend>
+        <p class="help">Tick all that apply.</p>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="How they find work" value="Searching SAM.gov"> Searching SAM.gov</label>
+          <label class="opt"><input type="checkbox" name="How they find work" value="A paid search service"> A paid search service</label>
+          <label class="opt"><input type="checkbox" name="How they find work" value="Agency contacts and industry days"> Agency contacts and industry days</label>
+          <label class="opt"><input type="checkbox" name="How they find work" value="Other companies we team with"> Other companies we team with</label>
+          <label class="opt"><input type="checkbox" name="How they find work" value="Repeat customers"> Repeat customers</label>
+          <label class="opt"><input type="checkbox" name="How they find work" value="We don't have a steady way yet"> We don't have a steady way yet</label>
+        </div>
+      </fieldset>
+      <fieldset class="q">
+        <legend class="qt">About how many bids do you send in a year?</legend>
+        <div class="opts two">
+          <label class="opt"><input type="radio" name="Bids a year" value="None yet"> None yet</label>
+          <label class="opt"><input type="radio" name="Bids a year" value="1 to 5"> 1 to 5</label>
+          <label class="opt"><input type="radio" name="Bids a year" value="6 to 20"> 6 to 20</label>
+          <label class="opt"><input type="radio" name="Bids a year" value="More than 20"> More than 20</label>
+        </div>
+      </fieldset>
+      <fieldset class="q">
+        <legend class="qt">What makes it hard to win more work?</legend>
+        <p class="help">Tick all that apply.</p>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="What makes winning hard" value="Finding the right opportunities"> Finding the right opportunities</label>
+          <label class="opt"><input type="checkbox" name="What makes winning hard" value="Not enough experience in that type of work"> Not enough experience in that type of work</label>
+          <label class="opt"><input type="checkbox" name="What makes winning hard" value="Not on the right contract vehicle"> Not on the right contract vehicle</label>
+          <label class="opt"><input type="checkbox" name="What makes winning hard" value="Not enough staff"> Not enough staff</label>
+          <label class="opt"><input type="checkbox" name="What makes winning hard" value="Proposals take too long to write"> Proposals take too long to write</label>
+          <label class="opt"><input type="checkbox" name="What makes winning hard" value="Finding partners to team with"> Finding partners to team with</label>
+          <label class="opt"><input type="checkbox" name="What makes winning hard" value="Not sure"> Not sure</label>
+        </div>
+      </fieldset>
+      <div class="q"><label><span class="qt">Any bids coming up that you'd like help with? <span class="tag">Optional</span></span><span class="help">Names, agencies or due dates. Public information only.</span><textarea name="Bids coming up" rows="4" maxlength="1500"></textarea></label></div>
+      <div class="nav">
+        <button class="btn btn-back" type="button" data-back>Back</button>
+        <button class="btn btn-go" type="button" data-next>Next</button>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="card page step" data-title="Maps and data" aria-labelledby="s4-h" hidden>
+      <h2 id="s4-h" tabindex="-1">Maps and data</h2>
+      <p class="error" role="alert" hidden></p>
+      <fieldset class="q">
+        <legend class="qt">What maps would help?</legend>
+        <p class="help">Tick all that apply.</p>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="Maps that would help" value="Where agencies spend money on work like yours"> Where agencies spend money on work like yours</label>
+          <label class="opt"><input type="checkbox" name="Maps that would help" value="Maps and figures for proposals"> Maps and figures for proposals</label>
+          <label class="opt"><input type="checkbox" name="Maps that would help" value="Land, forest, water or habitat maps for a project"> Land, forest, water or habitat maps for a project</label>
+          <label class="opt"><input type="checkbox" name="Maps that would help" value="Online maps or dashboards you can share"> Online maps or dashboards you can share</label>
+          <label class="opt"><input type="checkbox" name="Maps that would help" value="3D models of a site"> 3D models of a site</label>
+          <label class="opt"><input type="checkbox" name="Maps that would help" value="Not sure yet"> Not sure yet</label>
+        </div>
+      </fieldset>
+      <fieldset class="q">
+        <legend class="qt">What data would help?</legend>
+        <p class="help">Tick all that apply.</p>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="Data that would help" value="Alerts when new opportunities match your company"> Alerts when new opportunities match your company</label>
+          <label class="opt"><input type="checkbox" name="Data that would help" value="Upcoming bids and contracts ending soon"> Upcoming bids and contracts ending soon</label>
+          <label class="opt"><input type="checkbox" name="Data that would help" value="Who won similar contracts, and for how much"> Who won similar contracts, and for how much</label>
+          <label class="opt"><input type="checkbox" name="Data that would help" value="Possible partners and competitors"> Possible partners and competitors</label>
+          <label class="opt"><input type="checkbox" name="Data that would help" value="Field surveys and environmental data"> Field surveys and environmental data</label>
+          <label class="opt"><input type="checkbox" name="Data that would help" value="Not sure yet"> Not sure yet</label>
+        </div>
+      </fieldset>
+      <div class="q"><label><span class="qt">Anything else about maps or data? <span class="tag">Optional</span></span><textarea name="Maps or data notes" rows="3" maxlength="1500"></textarea></label></div>
+      <div class="nav">
+        <button class="btn btn-back" type="button" data-back>Back</button>
+        <button class="btn btn-go" type="button" data-next>Next</button>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="card page step" data-title="Contract support" aria-labelledby="s5-h" hidden>
+      <h2 id="s5-h" tabindex="-1">Contract support</h2>
+      <p class="error" role="alert" hidden></p>
+      <fieldset class="q">
+        <legend class="qt">What help with contracts would be useful?</legend>
+        <p class="help">Tick all that apply.</p>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="Contract help" value="Deciding which bids are worth chasing"> Deciding which bids are worth chasing</label>
+          <label class="opt"><input type="checkbox" name="Contract help" value="Finding partners to team with"> Finding partners to team with</label>
+          <label class="opt"><input type="checkbox" name="Contract help" value="Writing the technical parts of proposals"> Writing the technical parts of proposals</label>
+          <label class="opt"><input type="checkbox" name="Contract help" value="A capability statement"> A capability statement</label>
+          <label class="opt"><input type="checkbox" name="Contract help" value="Doing the mapping, data or field work after you win"> Doing the mapping, data or field work after you win</label>
+          <label class="opt"><input type="checkbox" name="Contract help" value="Training your staff"> Training your staff</label>
+          <label class="opt"><input type="checkbox" name="Contract help" value="Not sure yet"> Not sure yet</label>
+        </div>
+      </fieldset>
+      <fieldset class="q">
+        <legend class="qt">How would you like to work with AGIKS?</legend>
+        <p class="help">Tick all that apply.</p>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="Working with AGIKS" value="As a partner on bids"> As a partner on bids</label>
+          <label class="opt"><input type="checkbox" name="Working with AGIKS" value="As a subcontractor after you win"> As a subcontractor after you win</label>
+          <label class="opt"><input type="checkbox" name="Working with AGIKS" value="Ongoing help across many bids"> Ongoing help across many bids</label>
+          <label class="opt"><input type="checkbox" name="Working with AGIKS" value="On a single project"> On a single project</label>
+          <label class="opt"><input type="checkbox" name="Working with AGIKS" value="Not sure yet"> Not sure yet</label>
+        </div>
+      </fieldset>
+      <fieldset class="q">
+        <legend class="qt">When do you need help?</legend>
+        <div class="opts two">
+          <label class="opt"><input type="radio" name="When help is needed" value="Right away"> Right away</label>
+          <label class="opt"><input type="radio" name="When help is needed" value="In the next 3 months"> In the next 3 months</label>
+          <label class="opt"><input type="radio" name="When help is needed" value="Later this year"> Later this year</label>
+          <label class="opt"><input type="radio" name="When help is needed" value="Not sure"> Not sure</label>
+        </div>
+      </fieldset>
+      <div class="nav">
+        <button class="btn btn-back" type="button" data-back>Back</button>
+        <button class="btn btn-go" type="button" data-next>Next</button>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="card page step is-last" data-title="Last questions" aria-labelledby="s6-h" hidden>
+      <h2 id="s6-h" tabindex="-1">Check and send</h2>
+      <p class="error" role="alert" hidden></p>
+      <div class="q"><label><span class="qt">Anything else Ryan should know? <span class="tag">Optional</span></span><textarea name="Anything else" rows="4" maxlength="2000"></textarea></label></div>
+      <fieldset class="q">
+        <legend class="qt">How should Ryan follow up?</legend>
+        <div class="opts three">
+          <label class="opt"><input type="radio" name="Follow up by" value="Email"> Email</label>
+          <label class="opt"><input type="radio" name="Follow up by" value="Phone call"> Phone call</label>
+          <label class="opt"><input type="radio" name="Follow up by" value="Video call"> Video call</label>
+        </div>
+      </fieldset>
+      <div class="q"><label><span class="qt">Best days and times to reach you <span class="tag">Optional</span></span><input type="text" name="Best time to reach" maxlength="120" placeholder="For example, weekday mornings"></label></div>
+      <div class="review-box">
+        <h3>Your answers</h3>
+        <p class="muted">Look these over. Press <strong>Change</strong> to fix anything.</p>
+        <div class="review" id="review"></div>
+      </div>
+      <label class="opt confirm"><input type="checkbox" name="CUI check" value="Nothing in these answers is classified, controlled (CUI) or export-controlled" required data-need="the box confirming nothing is classified or controlled"> Nothing in my answers is classified, controlled (CUI) or export-controlled. <span class="tag">Required</span></label>
+      <div class="nav">
+        <button class="btn btn-back" type="button" data-back>Back</button>
+        <button class="btn btn-go" type="submit">Send my answers</button>
+      </div>
+    </section>
+  </form>
+
+  <!-- Sent -->
+  <section class="card page" id="p-done" aria-labelledby="done-h" hidden>
+    <h2 id="done-h" tabindex="-1">Thank you. It's sent.</h2>
+    <p class="lead" id="done-text">Ryan Healey at AGIKS has your answers and will get back to you.</p>
+    <div id="done-copy">
+      <p class="muted">Want a copy for your records?</p>
+      <p class="button-row"><button class="btn btn-back" type="button" data-print-copy>Print a copy</button> <button class="btn btn-back" type="button" data-download>Save a copy</button></p>
+      <div class="review print-copy" id="copy"></div>
+    </div>
+  </section>
+
+  <!-- Didn't send -->
+  <section class="card page" id="p-failed" aria-labelledby="failed-h" hidden>
+    <h2 id="failed-h" tabindex="-1">That didn't go through</h2>
+    <p>Your answers are still saved on this computer. Try again, or email them to Ryan at <strong data-addr>AGIKS</strong>.</p>
+    <p class="button-row"><button class="btn btn-go" type="button" id="try-again">Try again</button> <a class="btn btn-back" id="mail-answers" href="#">Email my answers</a></p>
+    <p class="muted">If your email doesn't open with your answers in it, press <strong>Copy my answers</strong>, then paste them into an email to <strong data-addr>AGIKS</strong>.</p>
+    <p class="button-row"><button class="btn btn-back" type="button" id="copy-answers">Copy my answers</button> <button class="btn btn-back" type="button" data-download>Save a copy</button></p>
+    <textarea id="answers" class="answers" rows="10" readonly aria-label="Your answers"></textarea>
+    <p><button class="linkbtn" type="button" id="back-to-answers">Back to my answers</button></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Questions? Email Ryan Healey at <a href="#" data-mail><span data-addr>ryan at agiks dot org</span></a></p>
+  <p>AGIKS: Advanced Geospatial Initiative for Kincentric Stewardship. All rights reserved.</p>
+</footer>
+</body>
+</html>

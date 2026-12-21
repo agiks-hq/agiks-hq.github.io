@@ -1,6 +1,6 @@
 /* AGIKS forms service.
    Takes the needs assessment and consulting inquiry from agiks.org/contact, and the
-   Intelligence Support needs assessment from agiks.org/intel, and emails them to Ryan
+   Intelligence Support needs assessment from agiks.org/IntelSupport, and emails them to Ryan
    through Cloudflare Email Routing. Nothing is stored. The visitor's email goes in
    Reply-To, so a reply goes straight back to them.
    Setup and testing: see README.md beside this file. */
@@ -11,7 +11,7 @@ const KINDS = {
   consulting: "Consulting inquiry",
   intel: "Intelligence Support needs assessment",
 };
-const PAGES = { needs: "agiks.org/contact", consulting: "agiks.org/contact", intel: "agiks.org/intel" };
+const PAGES = { needs: "agiks.org/contact", consulting: "agiks.org/contact", intel: "agiks.org/IntelSupport" };
 const MAX_BODY = 32 * 1024;
 const MAX_FIELDS = 40;
 const MAX_VALUE = 5000;

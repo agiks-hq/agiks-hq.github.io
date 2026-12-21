@@ -1,12 +1,12 @@
 # AGIKS forms service
 
 The needs assessment and consulting inquiry on agiks.org/contact, and the Intelligence Support
-needs assessment on agiks.org/intel, post to this Cloudflare Worker, which emails each one to
+needs assessment on agiks.org/IntelSupport, post to this Cloudflare Worker, which emails each one to
 ryan@agiks.org through Cloudflare Email Routing. Nothing is stored. The visitor's email goes in
 Reply-To, so hitting reply answers them.
 
 The `intel` kind was added after the Worker first went live. Until the running Worker has this
-version of `forms.js`, it turns `intel` away without sending, and agiks.org/intel resends the
+version of `forms.js`, it turns `intel` away without sending, and agiks.org/IntelSupport resends the
 assessment as a consulting inquiry: it still arrives, under "Consulting inquiry: <company>".
 Redeploy (step 1 below, Edit code) to get "Intelligence Support needs assessment: <company>".
 
