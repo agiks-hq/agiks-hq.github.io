@@ -1,0 +1,215 @@
+/* AGIKS Gate login page. AGIKS. All rights reserved. */
+:root {
+  --ag-accent: #2f5d46;
+  --ag-ink: var(--ag-accent);
+  --ag-bg: #f2f3ef;
+  --ag-card: #ffffff;
+  --ag-text: #1b201d;
+  --ag-muted: #5b645e;
+  --ag-line: #dde1da;
+  --ag-err: #a3302a;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ag-ink: color-mix(in srgb, var(--ag-accent) 45%, #ffffff);
+    --ag-bg: #111412;
+    --ag-card: #1a1e1b;
+    --ag-text: #e7ebe7;
+    --ag-muted: #a1aaa3;
+    --ag-line: #2d3430;
+    --ag-err: #ff8f86;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: var(--ag-bg);
+  color: var(--ag-text);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] { display: none !important; }
+.ag-wrap { width: 100%; max-width: 420px; }
+.ag-card {
+  background: var(--ag-card);
+  border: 1px solid var(--ag-line);
+  border-radius: 14px;
+  padding: 28px 26px 22px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 10px 30px rgba(0, 0, 0, .06);
+}
+.ag-logo { display: block; max-height: 44px; max-width: 160px; margin-bottom: 14px; }
+.ag-org { font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--ag-muted); }
+h1 { font-size: 22px; line-height: 1.25; margin: 6px 0 6px; font-weight: 700; }
+.ag-sub { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--ag-ink); font-weight: 600; font-size: 13px; }
+.ag-desc { color: var(--ag-muted); margin: 10px 0 0; font-size: 14px; }
+.ag-panel { margin-top: 20px; }
+.ag-panel > p { margin: 0 0 6px; }
+label { display: block; font-size: 13px; font-weight: 600; margin: 14px 0 6px; }
+input[type="text"], input[type="password"] {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--ag-line);
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+}
+input[type="text"]:focus, input[type="password"]:focus { outline: 2px solid var(--ag-ink); outline-offset: 1px; border-color: transparent; }
+.ag-pwrow { display: flex; gap: 8px; }
+.ag-pwrow input { flex: 1; min-width: 0; }
+.ag-check { display: flex; align-items: center; gap: 8px; font-weight: 400; font-size: 13.5px; color: var(--ag-muted); }
+.ag-check input { width: 16px; height: 16px; accent-color: var(--ag-accent); }
+.ag-btn {
+  font: inherit;
+  font-size: 14.5px;
+  cursor: pointer;
+  border-radius: 9px;
+  padding: 10px 14px;
+  text-decoration: none;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid transparent;
+}
+.ag-primary { width: 100%; margin-top: 16px; background: var(--ag-accent); border-color: var(--ag-accent); color: #fff; font-weight: 600; }
+.ag-primary[disabled] { opacity: .65; cursor: progress; }
+.ag-secondary { background: transparent; border-color: var(--ag-ink); color: var(--ag-ink); font-weight: 600; }
+.ag-ghost { background: transparent; border: 1px solid var(--ag-line); color: inherit; font: inherit; font-size: 14px; border-radius: 9px; padding: 8px 12px; cursor: pointer; }
+.ag-wide { width: 100%; margin-top: 8px; }
+.ag-btn:focus-visible, .ag-ghost:focus-visible { outline: 2px solid var(--ag-ink); outline-offset: 2px; }
+.ag-error { color: var(--ag-err); font-size: 14px; margin: 12px 0 0; }
+.ag-note { background: rgba(47, 93, 70, .1); background: color-mix(in srgb, var(--ag-accent) 12%, transparent); border-radius: 9px; padding: 10px 12px; font-size: 14px; margin: 0 0 4px; }
+.ag-muted { color: var(--ag-muted); }
+.ag-request { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--ag-line); font-size: 14px; }
+.ag-request p { margin: 0 0 10px; }
+.ag-request a:not(.ag-btn) { color: var(--ag-ink); }
+.ag-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.ag-foot { color: var(--ag-muted); font-size: 12px; text-align: center; margin: 14px 10px 0; }
+.ag-noscript { position: fixed; inset: auto 0 0 0; margin: 0; padding: 10px; text-align: center; background: #a3302a; color: #fff; font-size: 14px; }
+/* Phones zoom into any field set under 16px, so keep inputs at 16px or more. */
+input[type="text"], input[type="password"] { font-size: max(16px, 1em); }
+
+/* "Prepared for" lockup (config "preparedFor") */
+.ag-partner { display: flex; align-items: center; gap: 14px; margin-top: 18px; padding: 14px 0; border-top: 1px solid var(--ag-line); border-bottom: 1px solid var(--ag-line); }
+.ag-partner-logo { display: block; flex: none; height: 48px; width: auto; max-width: 120px; object-fit: contain; }
+.ag-partner-text { margin: 0; line-height: 1.3; }
+.ag-partner-lead { display: block; font-size: 12.5px; color: var(--ag-muted); margin-bottom: 2px; }
+.ag-partner-parent { display: block; font-size: 14px; }
+.ag-partner-name { display: block; font-size: 16px; font-weight: 700; }
+
+/* ---------- Branded gate (config "brand") ----------
+   A full-width band in the deliverable's own colors with its mark and two tide lines,
+   then one left-aligned column for the partner, the form and the request link. */
+html.ag-branded {
+  --ag-band: var(--ag-accent);
+  --ag-band-ink: #ffffff;
+  --ag-band-soft: color-mix(in srgb, #ffffff 82%, var(--ag-band));
+  --ag-tide-1: #7fd3d9;
+  --ag-tide-2: #4fb3c4;
+  --ag-accent-dark: color-mix(in srgb, var(--ag-accent) 40%, #ffffff);
+  --ag-font-display: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ag-font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ag-bg: #ffffff;
+  --ag-text: #172326;
+  --ag-muted: #53636a;
+  --ag-line: #d3dcdb;
+  --ag-field: #7d8e93;
+  --ag-foot-bg: #eef2f1;
+  --ag-btn: var(--ag-accent);
+  --ag-btn-ink: #ffffff;
+  --ag-col: 460px;
+  --ag-gutter: max(22px, calc((100% - var(--ag-col)) / 2));
+}
+@media (prefers-color-scheme: dark) {
+  html.ag-branded {
+    --ag-ink: var(--ag-accent-dark);
+    --ag-bg: #121a1c;
+    --ag-text: #e4ebeb;
+    --ag-muted: #9cabad;
+    --ag-line: #2a373a;
+    --ag-field: #62757a;
+    --ag-foot-bg: #0d1315;
+    --ag-btn: var(--ag-accent-dark);
+    --ag-btn-ink: #1b1020;
+    --ag-err: #ff8f86;
+  }
+}
+html.ag-branded body {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 0;
+  font-family: var(--ag-font-body);
+  font-size: 17px;
+  line-height: 1.5;
+}
+.ag-branded .ag-wrap { max-width: none; flex: 1; display: flex; flex-direction: column; }
+.ag-branded .ag-card { flex: 1; background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
+
+.ag-branded .ag-head { background: var(--ag-band); color: var(--ag-band-ink); padding-bottom: 20px; overflow: hidden; }
+.ag-branded .ag-head-in { padding: 34px var(--ag-gutter) 0; }
+.ag-branded .ag-logo { height: 46px; width: auto; max-width: none; margin: 0 0 18px; }
+.ag-branded .ag-org { font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--ag-band-soft); }
+.ag-branded h1 {
+  font-family: var(--ag-font-display);
+  font-weight: 700;
+  font-size: clamp(31px, 3.2vw + 19px, 42px);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  margin: 6px 0 8px;
+  color: var(--ag-band-ink);
+  text-wrap: balance;
+}
+.ag-branded .ag-subtitle { margin: 0; font-size: 17px; color: var(--ag-band-soft); }
+.ag-branded .ag-desc { color: var(--ag-band-soft); font-size: 15px; max-width: 46ch; }
+.ag-tide { display: block; width: 100%; height: 40px; margin-top: 26px; }
+.ag-tide path { fill: none; stroke-width: 5; stroke-linecap: round; }
+.ag-tide-1 { stroke: var(--ag-tide-1); }
+.ag-tide-2 { stroke: var(--ag-tide-2); }
+@media (prefers-reduced-motion: no-preference) {
+  .ag-tide path { animation: ag-tide-in 1.7s cubic-bezier(.22, .61, .36, 1) both; }
+  .ag-tide .ag-tide-2 { animation-delay: .16s; }
+}
+@keyframes ag-tide-in { from { transform: translateX(-96px); opacity: 0; } to { transform: none; opacity: 1; } }
+/* brand.art "ripples": ripple rings in place of the tide lines */
+.ag-ripples ellipse { fill: none; stroke-width: 3.5; }
+@media (prefers-reduced-motion: no-preference) {
+  .ag-ripples g { transform-box: fill-box; transform-origin: center; animation: ag-ripple-in 1.8s cubic-bezier(.22, .61, .36, 1) both; animation-delay: calc(var(--ag-i, 0) * .09s); }
+}
+@keyframes ag-ripple-in { from { transform: scale(.55); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.ag-branded .ag-body { padding: 4px var(--ag-gutter) 30px; }
+.ag-branded .ag-partner { gap: 16px; margin: 0; padding: 22px 0 20px; border-top: 0; }
+.ag-branded .ag-partner-lead { font-size: 14px; margin-bottom: 3px; }
+.ag-branded .ag-partner-parent { font-size: 17px; }
+.ag-branded .ag-partner-name { font-size: 21px; line-height: 1.2; }
+.ag-branded .ag-partner-logo { height: 56px; max-width: 140px; }
+.ag-branded .ag-sub { margin: 20px 0 0; gap: 9px; font-size: 16px; font-weight: 400; line-height: 1.4; color: var(--ag-text); }
+.ag-branded .ag-sub svg { flex: none; color: var(--ag-ink); }
+.ag-branded .ag-panel { margin-top: 6px; }
+.ag-branded label { font-size: 15px; font-weight: 700; margin: 16px 0 6px; }
+.ag-branded input[type="text"], .ag-branded input[type="password"] { min-height: 48px; font-size: 17px; border-color: var(--ag-field); border-radius: 10px; }
+.ag-branded .ag-pwrow .ag-ghost { min-width: 72px; border-color: var(--ag-field); border-radius: 10px; font-size: 15px; }
+.ag-branded .ag-check { font-size: 15px; font-weight: 400; color: var(--ag-text); margin-top: 18px; line-height: 1.35; }
+.ag-branded .ag-check input { flex: none; width: 20px; height: 20px; accent-color: var(--ag-ink); }
+.ag-branded .ag-btn { min-height: 48px; border-radius: 10px; font-size: 16px; }
+.ag-branded .ag-primary { min-height: 52px; margin-top: 18px; font-size: 17px; font-weight: 700; background: var(--ag-btn); border-color: var(--ag-btn); color: var(--ag-btn-ink); }
+.ag-branded .ag-ghost { font-size: 15px; }
+.ag-branded .ag-error { font-size: 15px; }
+.ag-branded .ag-note { font-size: 15px; }
+.ag-branded .ag-request { margin-top: 26px; padding-top: 18px; font-size: 15px; }
+.ag-branded .ag-foot { margin: 0; padding: 18px var(--ag-gutter) 22px; background: var(--ag-foot-bg); text-align: left; font-size: 14px; line-height: 1.45; }
+@media (min-width: 700px) {
+  .ag-branded .ag-head-in { padding-top: 64px; }
+  .ag-branded .ag-logo { height: 54px; margin-bottom: 22px; }
+  .ag-branded .ag-head { padding-bottom: 26px; }
+  .ag-branded .ag-tide { margin-top: 36px; height: 52px; }
+  .ag-branded .ag-partner { padding-top: 30px; }
+}

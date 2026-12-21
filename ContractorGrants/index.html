@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" class="ag-branded" style="--ag-accent: #0F1E35; --ag-accent-dark: #D9A144; --ag-band: #0F1E35; --ag-tide-1: #6FAE9F; --ag-tide-2: #5B92C6; --ag-font-display: Archivo, &quot;Helvetica Neue&quot;, Arial, sans-serif; --ag-font-body: Archivo, &quot;Helvetica Neue&quot;, Arial, sans-serif">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Federal grant scanner for contractors · Restricted access</title>
+<meta name="theme-color" content="#0F1E35">
+<link rel="icon" href="./brand/favicon-32.png">
+<link rel="apple-touch-icon" href="./brand/apple-touch-icon.png">
+<link rel="stylesheet" href="./brand/fonts.css">
+<link rel="stylesheet" href="./agiks-gate/gate.css">
+<script id="agiks-gate-config" type="application/json">{"v":1,"site":"agiks-contractor-grants","title":"Federal grant scanner for contractors","page":"index.html","root":"./","contact":{"name":"Ryan Healey","email":"ryan@agiks.org"},"badge":"bottom-right","notice":"Access is per organization. Please don't share your login.","sessionHours":12,"rememberDays":30,"pageOnlyData":false}</script>
+</head>
+<body>
+<main class="ag-wrap">
+  <section class="ag-card" aria-labelledby="ag-title">
+    <header class="ag-head">
+      <div class="ag-head-in">
+        <img class="ag-logo" src="./brand/brand-mark-lg.webp" alt="">
+        <div class="ag-org">AGIKS</div>
+        <h1 id="ag-title">Contractor grant scanner</h1>
+        <p class="ag-subtitle">Federal grants by sector</p>
+        
+        
+      </div>
+      <svg class="ag-tide" viewBox="0 0 2400 40" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false"><path class="ag-tide-1" d="M-96 13 q24 -10 48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0"/><path class="ag-tide-2" d="M-96 29 q24 -10 48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0"/></svg>
+    </header>
+
+    <div class="ag-body">
+      
+      <p class="ag-sub"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3H9z"/></svg>Sign in with the access ID and password AGIKS sent you.</p>
+
+      <div id="ag-loading" class="ag-panel"><p class="ag-muted">Checking access…</p></div>
+
+      <form id="ag-login" class="ag-panel" hidden novalidate>
+        <p id="ag-note" class="ag-note" hidden></p>
+        <label for="ag-id">Access ID</label>
+        <input id="ag-id" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
+        <label for="ag-pw">Password</label>
+        <div class="ag-pwrow">
+          <input id="ag-pw" name="password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false">
+          <button type="button" id="ag-show" class="ag-ghost" aria-pressed="false">Show</button>
+        </div>
+        <label class="ag-check"><input id="ag-remember" type="checkbox"> Keep me signed in on this device for 30 days</label>
+        <p id="ag-error" class="ag-error" role="alert" hidden></p>
+        <button id="ag-submit" type="submit" class="ag-btn ag-primary">Sign in</button>
+      </form>
+
+      <div id="ag-scope" class="ag-panel" hidden>
+        <p>You're signed in as <strong id="ag-scope-id"></strong>, but your access doesn't include this page.</p>
+        <a id="ag-scope-request" class="ag-btn ag-primary" href="#">Request access</a>
+        <button type="button" id="ag-switch" class="ag-btn ag-ghost ag-wide">Sign in with a different access ID</button>
+      </div>
+
+      <div id="ag-unsupported" class="ag-panel" hidden>
+        <p><strong>This window can't open protected deliverables.</strong></p>
+        <p class="ag-muted" id="ag-unsupported-why">Private or incognito windows, and the browsers built into some email and social apps, block what this page needs. Open the link in Chrome, Edge, Safari or Firefox.</p>
+        <a id="ag-newtab" class="ag-btn ag-primary" href="#" target="_blank" rel="noopener">Open in a new tab</a>
+        <button type="button" id="ag-copylink" class="ag-btn ag-ghost ag-wide">Copy link</button>
+      </div>
+
+      <footer id="ag-request" class="ag-request" hidden>
+        <p><strong>Need access?</strong> Email Ryan Healey at <a id="ag-mail" href="mailto:ryan@agiks.org">ryan@agiks.org</a>.</p>
+        <div class="ag-actions">
+          <a id="ag-request-btn" class="ag-btn ag-secondary" href="mailto:ryan@agiks.org">Request access</a>
+          <button type="button" id="ag-copy" class="ag-btn ag-ghost">Copy email</button>
+        </div>
+      </footer>
+    </div>
+  </section>
+  <p class="ag-foot">Access is per organization. Please don&#39;t share your login.</p>
+</main>
+<noscript><p class="ag-noscript">This page needs JavaScript to check your access. Need access? Email ryan@agiks.org.</p></noscript>
+<script src="./agiks-gate/core.js"></script>
+<script src="./agiks-gate/gate.js"></script>
+</body>
+</html>
